@@ -1,0 +1,386 @@
+
+/* =================================
+   1. 기본 설정 및 색상 변수
+================================= */
+
+:root {
+  --color-bg: #f7f5ef;
+  --color-surface: #fffefa;
+  --color-text: #34372e;
+  --color-muted: #77796d;
+  --color-primary: #68734d;
+  --color-primary-dark: #4f5b39;
+  --color-border: #deddd2;
+  --color-brown: #9a8065;
+
+  --font-main: Arial, sans-serif;
+  --content-width: 1120px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* =================================
+   2. Header
+================================= */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(247, 245, 239, 0.95);
+  border-bottom: 1px solid var(--color-border);
+}
+
+nav {
+  max-width: var(--content-width);
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--color-primary-dark);
+}
+
+nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+nav ul a {
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+nav ul a:hover {
+  color: var(--color-primary);
+}
+
+#theme-toggle {
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* =================================
+   3. 공통 Section
+================================= */
+
+section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 110px 24px;
+}
+
+section h2 {
+  margin-bottom: 28px;
+  font-size: 32px;
+  color: var(--color-primary-dark);
+}
+
+/* =================================
+   4. Hero
+================================= */
+
+#home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 130px;
+}
+
+#home > p:first-child {
+  color: var(--color-brown);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+#home h1 {
+  font-size: clamp(36px, 6vw, 68px);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+#home p:nth-of-type(2) {
+  font-size: 20px;
+  color: var(--color-muted);
+  margin-bottom: 36px;
+}
+
+#home a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 13px 26px;
+  border: 1px solid var(--color-primary);
+  border-radius: 30px;
+  transition: all 0.3s;
+}
+
+#home a:first-of-type {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+#home a:hover {
+  background-color: var(--color-primary-dark);
+  color: white;
+}
+
+/* =================================
+   5. About
+================================= */
+
+#about {
+  background-color: var(--color-surface);
+}
+
+#about p {
+  max-width: 650px;
+  color: var(--color-muted);
+  font-size: 18px;
+}
+
+/* =================================
+   6. Projects
+================================= */
+
+#projects {
+  min-height: 400px;
+}
+
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  padding: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.project-card h3 {
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* =================================
+   7. Contact
+================================= */
+
+#contact {
+  background-color: var(--color-surface);
+}
+
+#contact-form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+#contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contact-form button {
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: white;
+  cursor: pointer;
+}
+
+#contact-form button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* =================================
+   8. Footer
+================================= */
+
+footer {
+  padding: 30px 24px;
+  text-align: center;
+  background-color: #eae7dc;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+footer a {
+  margin-left: 12px;
+  color: var(--color-primary-dark);
+}
+
+/* =================================
+   9. 반응형 화면
+================================= */
+
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  nav ul {
+    gap: 14px;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  #project-list {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 85px 20px;
+  }
+
+  #home h1 {
+    font-size: 40px;
+  }
+}
+
+
+/* 다크 모드 */
+body.dark-mode {
+  --color-bg: #242720;
+  --color-surface: #30352c;
+  --color-text: #f1efe5;
+  --color-muted: #c0c1b5;
+  --color-primary: #a6b486;
+  --color-primary-dark: #c1cea1;
+  --color-border: #505548;
+  --color-brown: #c5a889;
+}
+
+/* 다크 모드 상단 메뉴 */
+body.dark-mode header {
+  background-color: rgba(36, 39, 32, 0.95);
+}
+
+/* 다크 모드 하단 */
+body.dark-mode footer {
+  background-color: #30352c;
+  color: var(--color-muted);
+}
+
+
+/* 햄버거 메뉴 버튼 기본 설정 */
+#menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 햄버거 버튼의 가로선 */
+#menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-text);
+  border-radius: 3px;
+}
+
+/* 모바일 화면 설정 */
+@media (max-width: 768px) {
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  #menu-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    padding: 20px 0;
+    text-align: center;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+}
+

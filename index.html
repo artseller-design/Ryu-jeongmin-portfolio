@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ryu Jeongmin의 개인 포트폴리오">
+  <title>Ryu Jeongmin | Portfolio</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">RYU JEONGMIN</a>
+
+      <button type="button" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button type="button" id="theme-toggle" aria-label="다크 모드 전환">
+        Dark Mode
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+
+    <section id="home">
+      <p>PERSONAL PORTFOLIO</p>
+
+      <h1 id="typing-korean"></h1>
+
+      <p id="typing-english"></p>
+
+      <a href="#projects">View Projects</a>
+      <a href="#contact">Contact</a>
+    </section>
+
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>다양한 경험과 배움을 통해 새로운 가능성을 만들어 갑니다.</p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div id="project-list">
+        <p>프로젝트를 불러올 준비가 되었습니다.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Ryu Jeongmin</p>
+    <a href="https://github.com/artseller-design" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+</body>
+
+</html>
