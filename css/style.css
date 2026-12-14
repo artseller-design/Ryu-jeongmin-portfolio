@@ -164,6 +164,10 @@ section h2 {
   color: white;
 }
 
+#home a + a {
+  margin-top: 10px;
+}
+
 #home a:hover {
   background-color: var(--color-primary-dark);
   color: white;

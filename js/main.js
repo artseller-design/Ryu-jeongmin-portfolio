@@ -103,4 +103,32 @@ function typeEnglish(text, index = 0) {
 // 애니메이션 시작
 typeKorean(koreanText);
 
+// HTML 공간 찾기
+const projectList = document.querySelector("#project-list");
 
+// 새로운 HTML 요소 만들기
+const card = document.createElement("div");
+
+// 카드에 글자 넣기
+card.textContent = "첫 번째 JavaScript 카드!";
+
+// HTML 공간에 카드 추가하기
+projectList.appendChild(card);
+
+const projects = [
+  {
+    title: "AI DevCoach",
+    category: "AI Development",
+    description: "AI 기반 개발 학습 서비스"
+  },
+  {
+    title: "Python Quiz Game",
+    category: "Python",
+    description: "파이썬으로 만든 퀴즈 게임"
+  },
+  {
+    title: "Docker Workspace",
+    category: "Development",
+    description: "Docker 개발 환경 구성 프로젝트"
+  }
+];
