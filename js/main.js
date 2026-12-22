@@ -68,6 +68,7 @@ const galleryPhotos = Array.from({ length: 8 }, (_, index) => ({
 }));
 const gallery = document.querySelector(".hero-gallery");
 const galleryImage = document.querySelector("#gallery-image");
+const gallerySweep = document.querySelector(".gallery-sweep");
 let galleryIndex = 0;
 let galleryTimer;
 
@@ -114,7 +115,31 @@ gallery.addEventListener("mouseleave", startGallery);
 gallery.addEventListener("focusin", () => clearInterval(galleryTimer));
 gallery.addEventListener("focusout", startGallery);
 
+function triggerGallerySweep() {
+  gallerySweep.classList.remove("is-sweeping");
+  void gallerySweep.offsetWidth;
+  gallerySweep.classList.add("is-sweeping");
+}
+
+gallerySweep.addEventListener("animationend", () => {
+  gallerySweep.classList.remove("is-sweeping");
+});
+
+let gallerySweepTimer;
+
+function startGallerySweep() {
+  clearInterval(gallerySweepTimer);
+  triggerGallerySweep();
+  gallerySweepTimer = setInterval(triggerGallerySweep, 4200);
+}
+
+gallery.addEventListener("mouseenter", () => clearInterval(gallerySweepTimer));
+gallery.addEventListener("mouseleave", startGallerySweep);
+gallery.addEventListener("focusin", () => clearInterval(gallerySweepTimer));
+gallery.addEventListener("focusout", startGallerySweep);
+
 startGallery();
+startGallerySweep();
 
 const projectList = document.querySelector("#project-list");
 const githubUsername = "artseller-design";
