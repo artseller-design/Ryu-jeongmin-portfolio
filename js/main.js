@@ -68,7 +68,6 @@ const galleryPhotos = Array.from({ length: 9 }, (_, index) => ({
 }));
 const gallery = document.querySelector(".hero-gallery");
 const galleryImage = document.querySelector("#gallery-image");
-const galleryCounter = document.querySelector("#gallery-counter");
 let galleryIndex = 0;
 let galleryTimer;
 
@@ -84,8 +83,6 @@ function showGalleryPhoto(index) {
     galleryIndex = index;
     galleryImage.src = galleryPhotos[index].src;
     galleryImage.alt = galleryPhotos[index].alt;
-    galleryCounter.textContent =
-      `${String(index + 1).padStart(2, "0")} / ${galleryPhotos.length}`;
 
     requestAnimationFrame(() => {
       galleryImage.classList.remove("is-changing");

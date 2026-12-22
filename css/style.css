@@ -257,9 +257,25 @@ section {
   position: absolute;
   inset: -12px;
   z-index: -1;
-  border: 1px dashed var(--accent);
-  opacity: 0.55;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(120deg, var(--accent), #fff9c4, var(--accent), #fff, var(--accent)) border-box;
+  opacity: 0.9;
   transform: rotate(2deg);
+  animation: frame-shimmer 3s linear infinite;
+}
+
+@keyframes frame-shimmer {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(28deg) brightness(1.35);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
 }
 
 .gallery-frame {
@@ -282,53 +298,6 @@ section {
 
 .gallery-photo.is-changing {
   opacity: 0;
-}
-
-.gallery-counter {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 6px 10px;
-  background: rgba(34, 37, 31, 0.78);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.orbit {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 2;
-}
-
-.orbit-one {
-  width: 24%;
-  aspect-ratio: 1;
-  top: 10%;
-  right: 6%;
-  background: var(--sand);
-}
-
-.orbit-two {
-  width: 15%;
-  aspect-ratio: 1;
-  bottom: 12%;
-  left: 5%;
-  background: var(--clay);
-}
-
-.hero-note {
-  position: absolute;
-  right: -25px;
-  bottom: 25%;
-  padding: 7px 12px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  transform: rotate(90deg);
 }
 
 #about {
