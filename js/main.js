@@ -62,7 +62,7 @@ function typeEnglish(text, index = 0) {
 
 typeKorean(koreanText);
 
-const galleryPhotos = Array.from({ length: 9 }, (_, index) => ({
+const galleryPhotos = Array.from({ length: 8 }, (_, index) => ({
   src: `assets/gallery/photo-${String(index + 1).padStart(2, "0")}.jpg`,
   alt: `류정민 사진 ${index + 1}`
 }));
