@@ -377,8 +377,8 @@ section {
   font-size: 13px;
   font-weight: 800;
   background:
-    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
-  background-size: 420% 100%;
+    linear-gradient(110deg, #f27ab3, #ffadd0, #ffd5e5, #ffbad4, #f27ab3) border-box;
+  background-size: 240% 100%;
   color: #fff;
   animation: ruby-shimmer 3s linear infinite;
   transition: transform 0.25s, filter 0.25s;
@@ -386,19 +386,19 @@ section {
 
 .button:hover {
   transform: translateY(-2px);
-  filter: brightness(1.35) saturate(1.15);
+  filter: brightness(1.08) saturate(1.02);
 }
 
 .button-primary {
   background:
-    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
-  background-size: 420% 100%;
+    linear-gradient(110deg, #f27ab3, #ffadd0, #ffd5e5, #ffbad4, #f27ab3) border-box;
+  background-size: 240% 100%;
 }
 
 .button-secondary:hover {
   background:
-    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
-  background-size: 420% 100%;
+    linear-gradient(110deg, #f27ab3, #ffadd0, #ffd5e5, #ffbad4, #f27ab3) border-box;
+  background-size: 240% 100%;
 }
 
 @keyframes ruby-shimmer {
@@ -408,7 +408,7 @@ section {
   }
   50% {
     background-position: 50% 50%;
-    filter: brightness(1.32);
+    filter: brightness(1.08);
   }
   100% {
     background-position: 0% 50%;
@@ -662,8 +662,8 @@ section {
   border: 0;
   border-radius: 99px;
   background:
-    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a);
-  background-size: 420% 100%;
+    linear-gradient(110deg, #f27ab3, #ffadd0, #ffd5e5, #ffbad4, #f27ab3);
+  background-size: 240% 100%;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -674,7 +674,7 @@ section {
 
 #contact-form button:hover {
   transform: translateY(-2px);
-  filter: brightness(1.35) saturate(1.15);
+  filter: brightness(1.08) saturate(1.02);
 }
 
 #contact-form button span {
