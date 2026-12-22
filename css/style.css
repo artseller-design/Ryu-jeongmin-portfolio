@@ -377,8 +377,8 @@ section {
   font-size: 13px;
   font-weight: 800;
   background:
-    linear-gradient(120deg, #8f123c, #d53664, #ff7b91, #8f123c) border-box;
-  background-size: 300% 100%;
+    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
+  background-size: 420% 100%;
   color: #fff;
   animation: ruby-shimmer 3s linear infinite;
   transition: transform 0.25s, filter 0.25s;
@@ -386,27 +386,33 @@ section {
 
 .button:hover {
   transform: translateY(-2px);
-  filter: brightness(1.18);
+  filter: brightness(1.35) saturate(1.15);
 }
 
 .button-primary {
   background:
-    linear-gradient(120deg, #8f123c, #d53664, #ff7b91, #8f123c) border-box;
-  background-size: 300% 100%;
+    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
+  background-size: 420% 100%;
 }
 
 .button-secondary:hover {
   background:
-    linear-gradient(120deg, #8f123c, #d53664, #ff7b91, #8f123c) border-box;
-  background-size: 300% 100%;
+    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a) border-box;
+  background-size: 420% 100%;
 }
 
 @keyframes ruby-shimmer {
   0% {
     background-position: 100% 50%;
+    filter: brightness(1);
+  }
+  50% {
+    background-position: 50% 50%;
+    filter: brightness(1.32);
   }
   100% {
     background-position: 0% 50%;
+    filter: brightness(1);
   }
 }
 
@@ -656,8 +662,8 @@ section {
   border: 0;
   border-radius: 99px;
   background:
-    linear-gradient(120deg, #8f123c, #d53664, #ff7b91, #8f123c);
-  background-size: 300% 100%;
+    linear-gradient(120deg, #b51a5a, #ec3f83, #ff91bd, #ffbdd3, #ec3f83, #b51a5a);
+  background-size: 420% 100%;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -668,7 +674,7 @@ section {
 
 #contact-form button:hover {
   transform: translateY(-2px);
-  filter: brightness(1.18);
+  filter: brightness(1.35) saturate(1.15);
 }
 
 #contact-form button span {
