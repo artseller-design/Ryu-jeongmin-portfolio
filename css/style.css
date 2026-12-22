@@ -9,6 +9,7 @@
   --sand: #d7bd8d;
   --clay: #b87a59;
   --content-width: 1120px;
+  --gallery-fill: rgba(255, 253, 248, 0.82);
 }
 
 * {
@@ -240,9 +241,29 @@ section {
   grid-row: 1;
   transform: translate(160px, 180px);
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(255, 253, 248, 0.82);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--gallery-fill), var(--gallery-fill)) padding-box,
+    linear-gradient(
+      90deg,
+      #1769aa,
+      #72d6ff,
+      #1769aa,
+      #b9efff,
+      #1769aa
+    ) border-box;
+  background-size: auto, 300% 100%;
   box-shadow: 0 24px 60px rgba(43, 46, 38, 0.18);
+  animation: gallery-border-shimmer 3.2s linear infinite;
+}
+
+@keyframes gallery-border-shimmer {
+  0% {
+    background-position: 0 0, 100% 50%;
+  }
+  100% {
+    background-position: 0 0, 0% 50%;
+  }
 }
 
 .gallery-frame {
@@ -273,7 +294,7 @@ section {
   width: 100%;
   grid-column: 1;
   grid-row: 1;
-  transform: translateY(160px);
+  transform: translateY(260px);
 }
 
 .hero-copy .eyebrow {
@@ -645,6 +666,7 @@ body.dark-mode {
   --border: #4a4f43;
   --sand: #8d7958;
   --clay: #885c48;
+  --gallery-fill: rgba(45, 48, 40, 0.86);
 }
 
 body.dark-mode header {
@@ -660,8 +682,7 @@ body.dark-mode .hero-background::after {
 }
 
 body.dark-mode .hero-gallery {
-  border-color: rgba(242, 239, 229, 0.35);
-  background: rgba(45, 48, 40, 0.86);
+  border-color: transparent;
 }
 
 body.dark-mode .project-card div > span {
@@ -741,7 +762,7 @@ body.dark-mode .project-clay {
   .hero-copy {
     grid-column: 1;
     grid-row: 2;
-    transform: translateY(54px);
+    transform: translateY(90px);
   }
 
   #about,
