@@ -412,7 +412,7 @@ section {
   justify-content: center;
   min-height: 50px;
   padding: 0 26px;
-  border: 1px solid transparent;
+  border: 3px solid #f9e3e7;
   border-radius: 99px;
   font-size: 13px;
   font-weight: 800;
@@ -576,31 +576,72 @@ section {
 }
 
 .project-card {
+  position: relative;
   min-height: 360px;
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 4px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d65b86;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(214, 91, 134, 0.18);
   transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  left: -240px;
+  z-index: 0;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  filter: blur(24px);
+  animation: card-light-sweep 4.6s ease-in-out infinite;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes card-light-sweep {
+  0% {
+    left: -240px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    left: calc(100% + 80px);
+    opacity: 0;
+  }
 }
 
 .project-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 18px 45px rgba(47, 48, 42, 0.1);
+  box-shadow: 0 18px 45px rgba(214, 91, 134, 0.32);
 }
 
 .project-sage {
-  background: var(--accent-soft);
+  background: #d65b86;
 }
 
 .project-sand {
-  background: #eadbc2;
+  background: #d65b86;
 }
 
 .project-clay {
-  background: #dfc4b5;
+  background: #d65b86;
 }
 
 .project-top {
@@ -621,16 +662,18 @@ section {
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  color: #fff;
 }
 
 .project-card h3 {
   margin-bottom: 12px;
   font-size: 27px;
   line-height: 1.2;
+  color: #fff;
 }
 
 .project-card div > span {
-  color: rgba(34, 37, 31, 0.72);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 14px;
 }
 
@@ -694,7 +737,7 @@ section {
 #contact-form button {
   align-self: flex-start;
   padding: 13px 24px;
-  border: 0;
+  border: 3px solid #f9e3e7;
   border-radius: 99px;
   background: #d65b86;
   color: #fff;
@@ -764,15 +807,15 @@ body.dark-mode .hero-gallery {
 }
 
 body.dark-mode .project-card div > span {
-  color: rgba(242, 239, 229, 0.72);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 body.dark-mode .project-sand {
-  background: #665940;
+  background: #d65b86;
 }
 
 body.dark-mode .project-clay {
-  background: #65483b;
+  background: #d65b86;
 }
 
 @media (max-width: 768px) {
