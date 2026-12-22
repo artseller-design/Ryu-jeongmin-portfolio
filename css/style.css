@@ -239,40 +239,95 @@ section {
   color: #fff;
 }
 
-.hero-art {
+.hero-gallery {
   position: relative;
-  width: min(340px, 100%);
-  aspect-ratio: 1;
+  width: min(460px, 100%);
+  aspect-ratio: 4 / 5;
   margin: auto;
-  padding: 18px;
+  padding: 10px;
   border: 1px solid var(--border);
-  border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 24px 60px rgba(43, 46, 38, 0.12);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 8px;
+  transform: rotate(-1deg);
+  isolation: isolate;
 }
 
-.hero-art::before {
+.hero-gallery::before {
   content: "";
   position: absolute;
-  inset: 14%;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  inset: -12px;
+  z-index: -1;
+  border: 1px dashed var(--accent);
+  opacity: 0.55;
+  transform: rotate(2deg);
 }
 
-.hero-photo {
-  position: absolute;
-  inset: 18px;
-  width: calc(100% - 36px);
-  height: calc(100% - 36px);
+.gallery-photo {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 32%;
-  border-radius: 50%;
+  border-radius: 2px;
   filter: saturate(0.88) contrast(1.04);
+}
+
+.photo-1 {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.photo-2 {
+  grid-column: 3 / 5;
+  grid-row: 1 / 2;
+}
+
+.photo-3 {
+  grid-column: 3 / 5;
+  grid-row: 2 / 3;
+}
+
+.photo-4 {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+
+.photo-5 {
+  grid-column: 2 / 4;
+  grid-row: 3 / 5;
+}
+
+.photo-6 {
+  grid-column: 4 / 5;
+  grid-row: 3 / 4;
+}
+
+.photo-7 {
+  grid-column: 1 / 2;
+  grid-row: 4 / 5;
+}
+
+.photo-8 {
+  grid-column: 4 / 5;
+  grid-row: 4 / 5;
+}
+
+.photo-9 {
+  grid-column: 1 / 3;
+  grid-row: 5 / 6;
+}
+
+.photo-10 {
+  grid-column: 3 / 5;
+  grid-row: 5 / 6;
 }
 
 .orbit {
   position: absolute;
   border-radius: 50%;
+  z-index: 2;
 }
 
 .orbit-one {
@@ -302,16 +357,6 @@ section {
   font-weight: 800;
   letter-spacing: 2px;
   transform: rotate(90deg);
-}
-
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border: 1px dashed var(--accent);
-  border-radius: 50%;
-  opacity: 0.55;
-  pointer-events: none;
 }
 
 #about {
@@ -607,7 +652,7 @@ body.dark-mode header {
   background: rgba(35, 37, 31, 0.92);
 }
 
-body.dark-mode .hero-art {
+body.dark-mode .hero-gallery {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
@@ -671,8 +716,8 @@ body.dark-mode .project-clay {
     letter-spacing: -3px;
   }
 
-  .hero-art {
-    width: min(320px, 85vw);
+  .hero-gallery {
+    width: min(390px, 92vw);
   }
 
   #about,
