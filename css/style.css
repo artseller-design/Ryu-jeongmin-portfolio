@@ -416,22 +416,22 @@ section {
   border-radius: 99px;
   font-size: 13px;
   font-weight: 800;
-  background: #cf4e7d;
+  background: #d65b86;
   color: #fff;
   transition: transform 0.25s, background-color 0.25s;
 }
 
 .button:hover {
   transform: translateY(-2px);
-  background: #b93d6d;
+  background: #c84f7b;
 }
 
 .button-primary {
-  background: #cf4e7d;
+  background: #d65b86;
 }
 
 .button-secondary:hover {
-  background: #b93d6d;
+  background: #c84f7b;
 }
 
 .button-text {
@@ -696,7 +696,7 @@ section {
   padding: 13px 24px;
   border: 0;
   border-radius: 99px;
-  background: #cf4e7d;
+  background: #d65b86;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -706,7 +706,7 @@ section {
 
 #contact-form button:hover {
   transform: translateY(-2px);
-  background: #b93d6d;
+  background: #c84f7b;
 }
 
 #contact-form button .button-arrow {
