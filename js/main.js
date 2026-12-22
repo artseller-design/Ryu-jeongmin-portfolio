@@ -71,23 +71,35 @@ const galleryImage = document.querySelector("#gallery-image");
 let galleryIndex = 0;
 let galleryTimer;
 
-galleryPhotos.forEach((photo) => {
+const galleryPreloads = galleryPhotos.map((photo) => {
   const preload = new Image();
+  const promise = new Promise((resolve, reject) => {
+    preload.onload = () => resolve(preload);
+    preload.onerror = () => reject(new Error(`사진을 불러오지 못했습니다: ${photo.src}`));
+  });
   preload.src = photo.src;
+  return promise;
 });
 
-function showGalleryPhoto(index) {
+async function showGalleryPhoto(index) {
   galleryImage.classList.add("is-changing");
 
-  setTimeout(() => {
-    galleryIndex = index;
-    galleryImage.src = galleryPhotos[index].src;
-    galleryImage.alt = galleryPhotos[index].alt;
+  try {
+    await galleryPreloads[index];
 
-    requestAnimationFrame(() => {
-      galleryImage.classList.remove("is-changing");
-    });
-  }, 350);
+    setTimeout(() => {
+      galleryIndex = index;
+      galleryImage.src = galleryPhotos[index].src;
+      galleryImage.alt = galleryPhotos[index].alt;
+
+      requestAnimationFrame(() => {
+        galleryImage.classList.remove("is-changing");
+      });
+    }, 350);
+  } catch (error) {
+    console.error(error);
+    galleryImage.classList.remove("is-changing");
+  }
 }
 
 function startGallery() {
