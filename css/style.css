@@ -161,9 +161,25 @@ section {
   min-height: 100vh;
   padding-top: 150px;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 80px;
+  gap: 54px;
+}
+
+.hero-background {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(43, 46, 38, 0.12);
+}
+
+.hero-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: saturate(0.9) contrast(1.03);
 }
 
 .hero-copy {
@@ -237,67 +253,6 @@ section {
 .button-secondary:hover {
   background: var(--accent);
   color: #fff;
-}
-
-.hero-gallery {
-  position: relative;
-  width: min(460px, 100%);
-  aspect-ratio: 4 / 5;
-  margin: auto;
-  padding: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: 0 24px 60px rgba(43, 46, 38, 0.12);
-  transform: rotate(-1deg);
-  isolation: isolate;
-}
-
-.hero-gallery::before {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  z-index: -1;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(120deg, var(--accent), #fff9c4, var(--accent), #fff, var(--accent)) border-box;
-  opacity: 0.9;
-  transform: rotate(2deg);
-  animation: frame-shimmer 3s linear infinite;
-}
-
-@keyframes frame-shimmer {
-  0% {
-    filter: hue-rotate(0deg) brightness(1);
-  }
-  50% {
-    filter: hue-rotate(28deg) brightness(1.35);
-  }
-  100% {
-    filter: hue-rotate(0deg) brightness(1);
-  }
-}
-
-.gallery-frame {
-  position: absolute;
-  inset: 14px;
-  overflow: hidden;
-  background: var(--bg);
-}
-
-.gallery-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-  filter: saturate(0.88) contrast(1.04);
-  transition: opacity 0.35s ease;
-}
-
-.gallery-photo.is-changing {
-  opacity: 0;
 }
 
 #about {
@@ -593,7 +548,7 @@ body.dark-mode header {
   background: rgba(35, 37, 31, 0.92);
 }
 
-body.dark-mode .hero-gallery {
+body.dark-mode .hero-background {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
@@ -657,8 +612,8 @@ body.dark-mode .project-clay {
     letter-spacing: -3px;
   }
 
-  .hero-gallery {
-    width: min(390px, 92vw);
+  .hero-background {
+    aspect-ratio: 4 / 5;
   }
 
   #about,
