@@ -62,6 +62,51 @@ function typeEnglish(text, index = 0) {
 
 typeKorean(koreanText);
 
+const galleryPhotos = Array.from({ length: 10 }, (_, index) => ({
+  src: `assets/gallery/photo-${String(index + 1).padStart(2, "0")}.jpg`,
+  alt: `류정민 사진 ${index + 1}`
+}));
+const gallery = document.querySelector(".hero-gallery");
+const galleryImage = document.querySelector("#gallery-image");
+const galleryCounter = document.querySelector("#gallery-counter");
+let galleryIndex = 0;
+let galleryTimer;
+
+galleryPhotos.forEach((photo) => {
+  const preload = new Image();
+  preload.src = photo.src;
+});
+
+function showGalleryPhoto(index) {
+  galleryImage.classList.add("is-changing");
+
+  setTimeout(() => {
+    galleryIndex = index;
+    galleryImage.src = galleryPhotos[index].src;
+    galleryImage.alt = galleryPhotos[index].alt;
+    galleryCounter.textContent =
+      `${String(index + 1).padStart(2, "0")} / ${galleryPhotos.length}`;
+
+    requestAnimationFrame(() => {
+      galleryImage.classList.remove("is-changing");
+    });
+  }, 350);
+}
+
+function startGallery() {
+  clearInterval(galleryTimer);
+  galleryTimer = setInterval(() => {
+    showGalleryPhoto((galleryIndex + 1) % galleryPhotos.length);
+  }, 3200);
+}
+
+gallery.addEventListener("mouseenter", () => clearInterval(galleryTimer));
+gallery.addEventListener("mouseleave", startGallery);
+gallery.addEventListener("focusin", () => clearInterval(galleryTimer));
+gallery.addEventListener("focusout", startGallery);
+
+startGallery();
+
 const projectList = document.querySelector("#project-list");
 const githubUsername = "artseller-design";
 const projectAccents = ["sage", "sand", "clay"];
