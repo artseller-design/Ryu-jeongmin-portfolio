@@ -184,6 +184,20 @@ section {
   font-size: clamp(38px, 5vw, 58px);
   line-height: 1.15;
   letter-spacing: -2px;
+  background-image: linear-gradient(
+    90deg,
+    #1769aa,
+    #72d6ff,
+    #1769aa,
+    #b9efff,
+    #1769aa
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: menu-shimmer 3.2s linear infinite;
 }
 
 #home {
