@@ -62,6 +62,60 @@ function typeEnglish(text, index = 0) {
 
 typeKorean(koreanText);
 
+const galleryPhotos = Array.from({ length: 8 }, (_, index) => ({
+  src: `assets/gallery/photo-${String(index + 1).padStart(2, "0")}.jpg?v=20261222`,
+  alt: `류정민 사진 ${index + 1}`
+}));
+const gallery = document.querySelector(".hero-gallery");
+const galleryImage = document.querySelector("#gallery-image");
+let galleryIndex = 0;
+let galleryTimer;
+
+const galleryPreloads = galleryPhotos.map((photo) => {
+  const preload = new Image();
+  const promise = new Promise((resolve, reject) => {
+    preload.onload = () => resolve(preload);
+    preload.onerror = () => reject(new Error(`사진을 불러오지 못했습니다: ${photo.src}`));
+  });
+  preload.src = photo.src;
+  return promise;
+});
+
+async function showGalleryPhoto(index) {
+  galleryImage.classList.add("is-changing");
+
+  try {
+    await galleryPreloads[index];
+
+    setTimeout(() => {
+      galleryIndex = index;
+      galleryImage.src = galleryPhotos[index].src;
+      galleryImage.alt = galleryPhotos[index].alt;
+
+      requestAnimationFrame(() => {
+        galleryImage.classList.remove("is-changing");
+      });
+    }, 350);
+  } catch (error) {
+    console.error(error);
+    galleryImage.classList.remove("is-changing");
+  }
+}
+
+function startGallery() {
+  clearInterval(galleryTimer);
+  galleryTimer = setInterval(() => {
+    showGalleryPhoto((galleryIndex + 1) % galleryPhotos.length);
+  }, 3200);
+}
+
+gallery.addEventListener("mouseenter", () => clearInterval(galleryTimer));
+gallery.addEventListener("mouseleave", startGallery);
+gallery.addEventListener("focusin", () => clearInterval(galleryTimer));
+gallery.addEventListener("focusout", startGallery);
+
+startGallery();
+
 const projectList = document.querySelector("#project-list");
 const githubUsername = "artseller-design";
 const projectAccents = ["sage", "sand", "clay"];
