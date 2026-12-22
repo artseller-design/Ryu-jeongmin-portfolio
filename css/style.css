@@ -273,7 +273,7 @@ section {
   width: 100%;
   grid-column: 1;
   grid-row: 1;
-  transform: translateY(70px);
+  transform: translateY(160px);
 }
 
 .hero-copy .eyebrow {
@@ -741,7 +741,7 @@ body.dark-mode .project-clay {
   .hero-copy {
     grid-column: 1;
     grid-row: 2;
-    transform: translateY(12px);
+    transform: translateY(54px);
   }
 
   #about,
