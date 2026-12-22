@@ -244,8 +244,11 @@ section {
   width: min(340px, 100%);
   aspect-ratio: 1;
   margin: auto;
+  padding: 18px;
   border: 1px solid var(--border);
   border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(43, 46, 38, 0.12);
 }
 
 .hero-art::before {
@@ -256,16 +259,15 @@ section {
   border-radius: 50%;
 }
 
-.hero-mark {
+.hero-photo {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  font-family: Georgia, serif;
-  font-size: clamp(72px, 9vw, 110px);
-  font-style: italic;
-  letter-spacing: -10px;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  object-fit: cover;
+  object-position: center 32%;
+  border-radius: 50%;
+  filter: saturate(0.88) contrast(1.04);
 }
 
 .orbit {
@@ -300,6 +302,16 @@ section {
   font-weight: 800;
   letter-spacing: 2px;
   transform: rotate(90deg);
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 1px dashed var(--accent);
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 #about {
@@ -593,6 +605,10 @@ body.dark-mode {
 
 body.dark-mode header {
   background: rgba(35, 37, 31, 0.92);
+}
+
+body.dark-mode .hero-art {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
 body.dark-mode .project-card div > span {
