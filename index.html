@@ -32,7 +32,8 @@
       </ul>
 
       <button type="button" id="theme-toggle" aria-label="다크 모드 전환">
-        Dark Mode
+        <span aria-hidden="true">◐</span>
+        <span id="theme-label">Dark</span>
       </button>
     </nav>
   </header>
@@ -42,44 +43,80 @@
     <!-- Hero -->
 
     <section id="home">
-      <p>PERSONAL PORTFOLIO</p>
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL PORTFOLIO · 2026</p>
+        <h1 id="typing-korean" aria-label="예술과 행정, 복지와 기술을 연결하는 사람."></h1>
+        <p id="typing-english"></p>
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary">View Projects</a>
+          <a href="#contact" class="button button-secondary">Contact Me</a>
+        </div>
+      </div>
 
-      <h1 id="typing-korean"></h1>
-
-      <p id="typing-english"></p>
-
-      <a href="#projects">View Projects</a>
-      <a href="#contact">Contact</a>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="hero-mark">RJ</span>
+        <span class="hero-note">ART × ADMIN × TECH</span>
+      </div>
     </section>
 
 
     <!-- About -->
     <section id="about">
-      <h2>About Me</h2>
-      <p>다양한 경험과 배움을 통해 새로운 가능성을 만들어 갑니다.</p>
+      <div class="section-heading">
+        <p class="section-kicker">01 · ABOUT</p>
+        <h2>경계를 잇는<br>새로운 관점을 만듭니다.</h2>
+      </div>
+      <div class="about-content">
+        <p class="about-lead">예술의 감수성과 행정의 구조를 이해하고, 복지와 기술의 접점에서 사람에게 필요한 경험을 설계합니다.</p>
+        <p>다양한 분야의 경험을 하나로 엮어 문제를 다각도로 살피고, 배우고 적용하는 과정에서 지속 가능한 결과를 만들어 갑니다.</p>
+        <ul class="skill-list" aria-label="관심 분야">
+          <li>Creative Thinking</li>
+          <li>Public Administration</li>
+          <li>Welfare &amp; Community</li>
+          <li>Web Development</li>
+        </ul>
+      </div>
     </section>
 
     <!-- Projects -->
     <section id="projects">
-      <h2>My Projects</h2>
+      <div class="section-heading projects-heading">
+        <div>
+          <p class="section-kicker">02 · PROJECTS</p>
+          <h2>Selected Works</h2>
+        </div>
+        <p>배움과 실험을 통해 완성한<br>개발 프로젝트를 소개합니다.</p>
+      </div>
       <div id="project-list"></div>
     </section>
 
     <!-- Contact -->
     <section id="contact">
-      <h2>Contact</h2>
+      <div class="contact-intro">
+        <p class="section-kicker">03 · CONTACT</p>
+        <h2>새로운 이야기를<br>만들어 볼까요?</h2>
+        <p>협업, 프로젝트 제안, 또는 간단한 인사까지 편하게 남겨 주세요.</p>
+      </div>
 
       <form id="contact-form">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="이름" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
 
         <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
+        <textarea id="message" name="message" placeholder="어떤 이야기를 나누고 싶으신가요?" required></textarea>
 
-        <button type="submit">Send</button>
+        <button type="submit">Send Message <span aria-hidden="true">↗</span></button>
+        <p id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
 
@@ -87,8 +124,8 @@
 
   <!-- Footer -->
   <footer>
-    <p>© 2026 Ryu Jeongmin</p>
-    <a href="https://github.com/artseller-design" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <p>© 2026 Ryu Jeongmin. All rights reserved.</p>
+    <a href="https://github.com/artseller-design" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </footer>
 
 </body>

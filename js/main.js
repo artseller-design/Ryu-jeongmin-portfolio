@@ -1,134 +1,210 @@
 
-// 다크 모드 버튼 선택
 const themeToggle = document.querySelector("#theme-toggle");
-
-// 저장된 화면 모드 불러오기
+const themeLabel = document.querySelector("#theme-label");
 const savedTheme = localStorage.getItem("theme");
 
-// 저장된 모드가 dark라면 다크 모드 적용
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-mode");
-}
+const applyTheme = (theme) => {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-mode", isDark);
+  themeLabel.textContent = isDark ? "Light" : "Dark";
+  themeToggle.setAttribute("aria-label", isDark ? "라이트 모드 전환" : "다크 모드 전환");
+};
 
-// 버튼 클릭 이벤트
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
 themeToggle.addEventListener("click", () => {
-
-  // 현재 화면 모드 변경
-  document.body.classList.toggle("dark-mode");
-
-  // 현재 모드 확인
-  const currentTheme = document.body.classList.contains("dark-mode")
-    ? "dark"
-    : "light";
-
-  // 브라우저에 모드 저장
-  localStorage.setItem("theme", currentTheme);
-
+  const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem("theme", nextTheme);
 });
 
-
-// 햄버거 메뉴 버튼 선택
 const menuToggle = document.querySelector("#menu-toggle");
-
-// 메뉴 목록 선택
 const navMenu = document.querySelector("#nav-menu");
 
-// 메뉴 버튼 클릭 이벤트
 menuToggle.addEventListener("click", () => {
-
-  // 메뉴 열림/닫힘 상태 변경
   const isOpen = navMenu.classList.toggle("active");
-
-  // 메뉴 상태를 접근성 속성에 반영
   menuToggle.setAttribute("aria-expanded", isOpen);
-
-  // 버튼 설명 변경
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "메뉴 닫기" : "메뉴 열기"
-  );
-
+  menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
 });
 
+navMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navMenu.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "메뉴 열기");
+  });
+});
 
-// 타이핑할 문장
 const koreanText = "예술과 행정, 복지와 기술을 연결하는 사람.";
 const englishText = "Connecting art, public administration, welfare and technology.";
-
-// HTML 요소 선택
 const koreanElement = document.querySelector("#typing-korean");
 const englishElement = document.querySelector("#typing-english");
-
-// 글자 입력 속도
 const typingSpeed = 100;
 
-// 한글 타이핑 함수
 function typeKorean(text, index = 0) {
-
-  // 모든 글자를 입력했으면 영어 타이핑 시작
   if (index >= Array.from(text).length) {
-    setTimeout(() => {
-      typeEnglish(englishText);
-    }, 500);
-
+    setTimeout(() => typeEnglish(englishText), 500);
     return;
   }
 
-  // 한글 글자를 하나씩 추가
   koreanElement.textContent += Array.from(text)[index];
-
-  // 다음 글자 입력
-  setTimeout(() => {
-    typeKorean(text, index + 1);
-  }, typingSpeed);
+  setTimeout(() => typeKorean(text, index + 1), typingSpeed);
 }
 
-// 영어 타이핑 함수
 function typeEnglish(text, index = 0) {
-
-  // 모든 글자를 입력하면 종료
   if (index >= text.length) {
     return;
   }
 
-  // 영어 글자를 하나씩 추가
   englishElement.textContent += text[index];
-
-  // 다음 글자 입력
-  setTimeout(() => {
-    typeEnglish(text, index + 1);
-  }, typingSpeed);
+  setTimeout(() => typeEnglish(text, index + 1), typingSpeed);
 }
 
-// 애니메이션 시작
 typeKorean(koreanText);
 
-// HTML 공간 찾기
 const projectList = document.querySelector("#project-list");
+const githubUsername = "artseller-design";
+const projectAccents = ["sage", "sand", "clay"];
 
-// 새로운 HTML 요소 만들기
-const card = document.createElement("div");
+function renderProjectState(type) {
+  projectList.replaceChildren();
+  projectList.className = `project-state-${type}`;
+  projectList.setAttribute("aria-busy", type === "loading" ? "true" : "false");
+  projectList.setAttribute("aria-live", "polite");
 
-// 카드에 글자 넣기
-card.textContent = "첫 번째 JavaScript 카드!";
+  const state = document.createElement("div");
+  state.className = "project-state";
 
-// HTML 공간에 카드 추가하기
-projectList.appendChild(card);
+  if (type === "loading") {
+    const spinner = document.createElement("span");
+    spinner.className = "loading-spinner";
+    spinner.setAttribute("aria-hidden", "true");
 
-const projects = [
-  {
-    title: "AI DevCoach",
-    category: "AI Development",
-    description: "AI 기반 개발 학습 서비스"
-  },
-  {
-    title: "Python Quiz Game",
-    category: "Python",
-    description: "파이썬으로 만든 퀴즈 게임"
-  },
-  {
-    title: "Docker Workspace",
-    category: "Development",
-    description: "Docker 개발 환경 구성 프로젝트"
+    const text = document.createElement("p");
+    text.textContent = "프로젝트를 불러오는 중...";
+
+    state.append(spinner, text);
+  } else if (type === "empty") {
+    const icon = document.createElement("span");
+    icon.className = "state-icon";
+    icon.textContent = "◇";
+    icon.setAttribute("aria-hidden", "true");
+
+    const title = document.createElement("h3");
+    title.textContent = "표시할 프로젝트가 없습니다.";
+
+    const text = document.createElement("p");
+    text.textContent = "공개 저장소가 추가되면 이곳에 표시됩니다.";
+
+    state.append(icon, title, text);
+  } else {
+    const icon = document.createElement("span");
+    icon.className = "state-icon";
+    icon.textContent = "!";
+    icon.setAttribute("aria-hidden", "true");
+
+    const title = document.createElement("h3");
+    title.textContent = "프로젝트를 불러오지 못했습니다.";
+
+    const text = document.createElement("p");
+    text.textContent = "네트워크 연결을 확인하고 다시 시도해 주세요.";
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.textContent = "다시 시도";
+    retryButton.addEventListener("click", loadGitHubProjects);
+
+    state.append(icon, title, text, retryButton);
   }
-];
+
+  projectList.appendChild(state);
+}
+
+function createProjectCard(repository, index) {
+  const card = document.createElement("a");
+  card.className = `project-card project-${projectAccents[index % projectAccents.length]}`;
+  card.href = repository.html_url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+
+  const top = document.createElement("div");
+  top.className = "project-top";
+
+  const number = document.createElement("span");
+  number.textContent = String(index + 1).padStart(2, "0");
+
+  const arrow = document.createElement("span");
+  arrow.className = "project-arrow";
+  arrow.textContent = "↗";
+  arrow.setAttribute("aria-hidden", "true");
+
+  top.append(number, arrow);
+
+  const body = document.createElement("div");
+
+  const category = document.createElement("p");
+  category.textContent = repository.language || "GitHub Repository";
+
+  const title = document.createElement("h3");
+  title.textContent = repository.name;
+
+  const description = document.createElement("span");
+  description.textContent = repository.description || "설명이 아직 없습니다.";
+
+  body.append(category, title, description);
+  card.append(top, body);
+
+  return card;
+}
+
+async function loadGitHubProjects() {
+  renderProjectState("loading");
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${githubUsername}/repos?sort=updated&direction=desc&per_page=6&type=owner`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json"
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`GitHub API 오류: ${response.status}`);
+    }
+
+    const repositories = await response.json();
+    const visibleRepositories = repositories
+      .filter((repository) => !repository.fork && !repository.archived)
+      .slice(0, 6);
+
+    projectList.replaceChildren();
+    projectList.className = "";
+    projectList.setAttribute("aria-busy", "false");
+
+    if (visibleRepositories.length === 0) {
+      renderProjectState("empty");
+      return;
+    }
+
+    visibleRepositories.forEach((repository, index) => {
+      projectList.appendChild(createProjectCard(repository, index));
+    });
+  } catch (error) {
+    console.error(error);
+    renderProjectState("error");
+  }
+}
+
+loadGitHubProjects();
+
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = contactForm.elements.name.value.trim();
+  formStatus.textContent = `${name}님, 메시지가 정상적으로 접수되었습니다.`;
+  contactForm.reset();
+});
