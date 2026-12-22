@@ -588,7 +588,7 @@ section {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 10px 30px rgba(47, 48, 42, 0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.45s ease;
 }
 
 .project-card::before {
@@ -630,6 +630,30 @@ section {
 .project-card:hover {
   transform: translateY(-7px);
   box-shadow: 0 18px 45px rgba(47, 48, 42, 0.12);
+}
+
+.project-sage:hover,
+.project-sand:hover,
+.project-clay:hover {
+  background: #d65b86;
+}
+
+.project-sage:hover p,
+.project-sage:hover h3,
+.project-sage:hover div > span,
+.project-sand:hover p,
+.project-sand:hover h3,
+.project-sand:hover div > span,
+.project-clay:hover p,
+.project-clay:hover h3,
+.project-clay:hover div > span {
+  color: #fff;
+}
+
+.project-card p,
+.project-card h3,
+.project-card div > span {
+  transition: color 0.45s ease;
 }
 
 .project-sage {
