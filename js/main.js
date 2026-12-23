@@ -62,6 +62,185 @@ function typeEnglish(text, index = 0) {
 
 typeKorean(koreanText);
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function createParticleSystem(section, canvas, originXRatio) {
+  const context = canvas.getContext("2d");
+  let particles = [];
+  let animationFrame;
+  let burstTimer;
+  let width = 0;
+  let height = 0;
+
+  function resizeCanvas() {
+    const bounds = section.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = bounds.width;
+    height = bounds.height;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  }
+
+  function createBurst() {
+    const originX = width * originXRatio;
+    const originY = height * 0.72;
+    const particleCount = width < 768 ? 92 : 150;
+
+    particles = Array.from({ length: particleCount }, (_, index) => {
+      const angle = (Math.PI * 2 * index) / particleCount + Math.random() * 0.2;
+      const speed = 1.6 + Math.random() * 3.8;
+      const velocityX = Math.cos(angle) * speed;
+      const velocityY = Math.sin(angle) * speed;
+      const life = Math.random() * 48;
+      const x = originX + velocityX * life;
+      const y = originY + velocityY * life;
+
+      return {
+        x,
+        y,
+        previousX: x - velocityX,
+        previousY: y - velocityY,
+        velocityX,
+        velocityY,
+        life,
+        maxLife: 126 + Math.random() * 116,
+        size: 1 + Math.random() * 2.6,
+        glow: Math.random() > 0.72
+      };
+    });
+  }
+
+  function drawParticles() {
+    context.clearRect(0, 0, width, height);
+    context.globalCompositeOperation = "lighter";
+
+    const originX = width * originXRatio;
+    const originY = height * 0.72;
+    const sourceGlow = context.createRadialGradient(
+      originX,
+      originY,
+      0,
+      originX,
+      originY,
+      Math.min(width, height) * 0.11
+    );
+    sourceGlow.addColorStop(0, "rgba(114, 214, 255, 0.28)");
+    sourceGlow.addColorStop(0.32, "rgba(23, 105, 170, 0.12)");
+    sourceGlow.addColorStop(1, "rgba(23, 105, 170, 0)");
+    context.fillStyle = sourceGlow;
+    context.beginPath();
+    context.arc(
+      originX,
+      originY,
+      Math.min(width, height) * 0.11,
+      0,
+      Math.PI * 2
+    );
+    context.fill();
+
+    particles.forEach((particle) => {
+      particle.previousX = particle.x;
+      particle.previousY = particle.y;
+      particle.x += particle.velocityX;
+      particle.y += particle.velocityY;
+      particle.velocityX *= 0.997;
+      particle.velocityY = particle.velocityY * 0.997 + 0.0005;
+      particle.life += 1;
+
+      const progress = particle.life / particle.maxLife;
+      const opacity = Math.sin(Math.PI * Math.min(progress, 1)) * 0.72;
+
+      if (opacity <= 0) {
+        return;
+      }
+
+      context.beginPath();
+      context.moveTo(particle.previousX, particle.previousY);
+      context.lineTo(particle.x, particle.y);
+      context.strokeStyle = `rgba(90, 193, 239, ${opacity})`;
+      context.lineWidth = particle.size * 0.55;
+      context.stroke();
+
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      context.fillStyle = `rgba(114, 214, 255, ${opacity})`;
+      context.fill();
+
+      if (particle.glow) {
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.size * 3.2, 0, Math.PI * 2);
+        context.fillStyle = `rgba(185, 239, 255, ${opacity * 0.18})`;
+        context.fill();
+      }
+    });
+
+    particles = particles.filter((particle) => particle.life < particle.maxLife);
+
+    if (particles.length > 0) {
+      animationFrame = requestAnimationFrame(drawParticles);
+    }
+  }
+
+  function startBurst() {
+    cancelAnimationFrame(animationFrame);
+    createBurst();
+    drawParticles();
+  }
+
+  function start() {
+    if (reduceMotion.matches) {
+      return;
+    }
+
+    resizeCanvas();
+    startBurst();
+    clearInterval(burstTimer);
+    burstTimer = setInterval(startBurst, 3200);
+  }
+
+  function stop() {
+    cancelAnimationFrame(animationFrame);
+    clearInterval(burstTimer);
+    context.clearRect(0, 0, width, height);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      start();
+    } else {
+      stop();
+    }
+  });
+
+  observer.observe(section);
+  window.addEventListener("resize", resizeCanvas);
+
+  return { start, stop };
+}
+
+const aboutParticles = createParticleSystem(
+  document.querySelector("#about"),
+  document.querySelector(".about-particles"),
+  0.78
+);
+const contactParticles = createParticleSystem(
+  document.querySelector("#contact"),
+  document.querySelector(".contact-particles"),
+  0.22
+);
+
+reduceMotion.addEventListener("change", () => {
+  aboutParticles.stop();
+  contactParticles.stop();
+  if (!reduceMotion.matches) {
+    aboutParticles.start();
+    contactParticles.start();
+  }
+});
+
 const galleryPhotos = Array.from({ length: 8 }, (_, index) => ({
   src: `assets/gallery/photo-${String(index + 1).padStart(2, "0")}.jpg?v=20261222`,
   alt: `류정민 사진 ${index + 1}`

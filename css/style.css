@@ -9,6 +9,7 @@
   --sand: #d7bd8d;
   --clay: #b87a59;
   --content-width: 1120px;
+  --section-height: 72vh;
   --gallery-fill: rgba(255, 253, 248, 0.82);
 }
 
@@ -453,28 +454,86 @@ section {
 
 #about {
   max-width: none;
-  min-height: 100vh;
+  height: var(--section-height);
+  min-height: var(--section-height);
+  padding-top: clamp(72px, 8vh, 96px);
+  padding-bottom: clamp(72px, 8vh, 96px);
   padding-inline: max(24px, calc((100% - var(--content-width)) / 2 + 24px));
   background: var(--surface);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 100px;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#about::before {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -24%;
+  width: clamp(320px, 38vw, 560px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(23, 105, 170, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 46px rgba(114, 214, 255, 0.045),
+    0 0 0 92px rgba(114, 214, 255, 0.025);
+  pointer-events: none;
+}
+
+#about::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  bottom: 8%;
+  width: 150px;
+  height: 150px;
+  background-image: radial-gradient(
+    circle,
+    rgba(95, 105, 68, 0.22) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+#about > :not(.about-particles) {
+  position: relative;
+  z-index: 1;
+}
+
+.about-particles,
+.contact-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .about-content {
-  padding-top: 30px;
+  padding-top: 0;
 }
 
 .about-content p {
   color: var(--muted);
+  font-size: clamp(17px, 1.35vw, 19px);
 }
 
 .about-content .about-lead {
   margin-bottom: 22px;
   color: var(--text);
-  font-size: 21px;
+  font-size: clamp(22px, 1.9vw, 26px);
   line-height: 1.7;
+}
+
+#about .section-heading h2 {
+  font-size: clamp(52px, 6vw, 72px);
 }
 
 .skill-list {
@@ -488,7 +547,7 @@ section {
 .skill-list li {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -501,6 +560,19 @@ section {
   margin-bottom: 55px;
 }
 
+#projects {
+  height: var(--section-height);
+  min-height: var(--section-height);
+  padding-top: clamp(72px, 8vh, 96px);
+  padding-bottom: clamp(72px, 8vh, 96px);
+  display: flex;
+  flex-direction: column;
+}
+
+#projects .projects-heading {
+  flex: 0 0 auto;
+}
+
 .projects-heading > p {
   color: var(--muted);
   font-size: 14px;
@@ -509,6 +581,9 @@ section {
 #project-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
   gap: 18px;
 }
 
@@ -579,7 +654,7 @@ section {
 
 .project-card {
   position: relative;
-  min-height: 360px;
+  min-height: 0;
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -710,6 +785,14 @@ section {
   grid-template-columns: 0.8fr 1.2fr;
   gap: 100px;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#contact > :not(.contact-particles) {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-intro > p:last-child {
@@ -832,6 +915,27 @@ body.dark-mode .hero-gallery {
   border-color: transparent;
 }
 
+body.dark-mode #about::before {
+  border-color: rgba(114, 214, 255, 0.18);
+  box-shadow:
+    0 0 0 46px rgba(114, 214, 255, 0.035),
+    0 0 0 92px rgba(114, 214, 255, 0.02);
+}
+
+body.dark-mode #about::after {
+  background-image: radial-gradient(
+    circle,
+    rgba(172, 185, 140, 0.26) 1.5px,
+    transparent 1.5px
+  );
+}
+
+body.dark-mode .about-particles,
+body.dark-mode .contact-particles {
+  mix-blend-mode: screen;
+  filter: brightness(1.18);
+}
+
 body.dark-mode .project-card div > span {
   color: rgba(242, 239, 229, 0.72);
 }
@@ -919,6 +1023,23 @@ body.dark-mode .project-clay {
     gap: 40px;
   }
 
+  #projects {
+    height: auto;
+    min-height: auto;
+    padding: 76px 20px;
+  }
+
+  #about {
+    height: auto;
+    min-height: auto;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+
+  .about-particles {
+    opacity: 0.78;
+  }
+
   .about-content {
     padding-top: 0;
   }
@@ -930,6 +1051,7 @@ body.dark-mode .project-clay {
 
   #project-list {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
 
   .project-card {
