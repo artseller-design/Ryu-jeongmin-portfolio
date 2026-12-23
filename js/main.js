@@ -323,6 +323,28 @@ startGallerySweep();
 const projectList = document.querySelector("#project-list");
 const githubUsername = "artseller-design";
 const projectAccents = ["sage", "sand", "clay"];
+const projectDescriptions = {
+  "Ryu-jeongmin-portfolio":
+    "예술과 행정, 복지와 기술의 접점에서 사람에게 필요한 경험을 설계하는 류정민의 개인 포트폴리오입니다.",
+  "mini_npu_complete":
+    "이 프로그램은 실제 NPU 하드웨어를 구현한 것이 아니라, NPU가 많이 사용하는 MAC 계산의 기초 원리를 CPU에서 모사합니다.",
+  "docker-workspace":
+    "Docker 볼륨을 이용해 임시 컨테이너 삭제 후에도 데이터가 유지되는지 확인하고, 발생한 문제의 원인과 해결 과정을 기록합니다.",
+  "all-in-one":
+    "Github와 Codyssey를 연동하기 위해 만들어진 Repository 입니다.",
+  "python-quiz-game":
+    "Python 객체지향 프로그래밍 기반 터미널 상식 퀴즈 게임-본 프로젝트는 Python을 기반으로 개발한 터미널 환경의 상식 퀴즈 게임이다.",
+  "changwon-weather-analysis":
+    "창원 ASOS 지점 155의 일별 관측자료를 이용해 2021년부터 2025년까지의 기온과 강수량을 탐색·시각화한 프로젝트입니다."
+};
+const projectOrder = [
+  "Ryu-jeongmin-portfolio",
+  "mini_npu_complete",
+  "docker-workspace",
+  "all-in-one",
+  "python-quiz-game",
+  "changwon-weather-analysis"
+];
 
 function renderProjectState(type) {
   projectList.replaceChildren();
@@ -407,7 +429,8 @@ function createProjectCard(repository, index) {
   title.textContent = repository.name;
 
   const description = document.createElement("span");
-  description.textContent = repository.description || "설명이 아직 없습니다.";
+  description.textContent =
+    projectDescriptions[repository.name] || repository.description || "설명이 아직 없습니다.";
 
   body.append(category, title, description);
   card.append(top, body);
@@ -420,7 +443,7 @@ async function loadGitHubProjects() {
 
   try {
     const response = await fetch(
-      `https://api.github.com/users/${githubUsername}/repos?sort=updated&direction=desc&per_page=6&type=owner`,
+      `https://api.github.com/users/${githubUsername}/repos?sort=updated&direction=desc&per_page=100&type=owner`,
       {
         headers: {
           Accept: "application/vnd.github+json"
@@ -433,9 +456,14 @@ async function loadGitHubProjects() {
     }
 
     const repositories = await response.json();
-    const visibleRepositories = repositories
-      .filter((repository) => !repository.fork && !repository.archived)
-      .slice(0, 6);
+    const repositoriesByName = new Map(
+      repositories
+        .filter((repository) => !repository.fork && !repository.archived)
+        .map((repository) => [repository.name, repository])
+    );
+    const visibleRepositories = projectOrder
+      .map((name) => repositoriesByName.get(name))
+      .filter(Boolean);
 
     projectList.replaceChildren();
     projectList.className = "";
