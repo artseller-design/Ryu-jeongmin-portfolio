@@ -453,11 +453,13 @@ section {
 
 #about {
   max-width: none;
+  min-height: 100vh;
   padding-inline: max(24px, calc((100% - var(--content-width)) / 2 + 24px));
   background: var(--surface);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 100px;
+  align-items: center;
 }
 
 .about-content {
@@ -701,11 +703,13 @@ section {
 
 #contact {
   max-width: none;
+  min-height: 100vh;
   padding-inline: max(24px, calc((100% - var(--content-width)) / 2 + 24px));
   background: var(--surface);
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 100px;
+  align-items: center;
 }
 
 .contact-intro > p:last-child {
