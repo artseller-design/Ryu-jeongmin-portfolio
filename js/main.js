@@ -5,7 +5,7 @@ const savedTheme = localStorage.getItem("theme");
 
 const applyTheme = (theme) => {
   const isDark = theme === "dark";
-  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  document.body.dataset.theme = isDark ? "dark" : "light";
   themeLabel.textContent = isDark ? "Light" : "Dark";
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드 전환" : "다크 모드 전환");
 };
@@ -13,7 +13,7 @@ const applyTheme = (theme) => {
 applyTheme(savedTheme === "dark" ? "dark" : "light");
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(nextTheme);
   localStorage.setItem("theme", nextTheme);
 });
@@ -39,7 +39,11 @@ const koreanText = "예술과 행정, 복지와 기술을 연결하는 사람.";
 const englishText = "Connecting art, public administration, welfare and technology.";
 const koreanElement = document.querySelector("#typing-korean");
 const englishElement = document.querySelector("#typing-english");
+const signatureElement = document.querySelector("#hero-signature");
 const typingSpeed = 100;
+const signatureText = "Ryu Jeongmin";
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function typeKorean(text, index = 0) {
   if (index >= Array.from(text).length) {
@@ -60,9 +64,22 @@ function typeEnglish(text, index = 0) {
   setTimeout(() => typeEnglish(text, index + 1), typingSpeed);
 }
 
+function typeSignature(text, index = 0) {
+  if (index >= text.length) {
+    return;
+  }
+
+  signatureElement.textContent += text[index];
+  setTimeout(() => typeSignature(text, index + 1), 120);
+}
+
 typeKorean(koreanText);
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (reduceMotion.matches) {
+  signatureElement.textContent = signatureText;
+} else {
+  typeSignature(signatureText);
+}
 
 const header = document.querySelector("header");
 const backToTopButton = document.querySelector("#back-to-top");
@@ -366,20 +383,6 @@ startGallerySweep();
 const projectList = document.querySelector("#project-list");
 const githubUsername = "artseller-design";
 const projectAccents = ["sage", "sand", "clay"];
-const projectDescriptions = {
-  "Ryu-jeongmin-portfolio":
-    "예술과 행정, 복지와 기술의 접점에서 사람에게 필요한 경험을 설계하는 류정민의 개인 포트폴리오입니다.",
-  "mini_npu_complete":
-    "이 프로그램은 실제 NPU 하드웨어를 구현한 것이 아니라, NPU가 많이 사용하는 MAC 계산의 기초 원리를 CPU에서 모사합니다.",
-  "docker-workspace":
-    "Docker 볼륨을 이용해 임시 컨테이너 삭제 후에도 데이터가 유지되는지 확인하고, 발생한 문제의 원인과 해결 과정을 기록합니다.",
-  "all-in-one":
-    "Github와 Codyssey를 연동하기 위해 만들어진 Repository 입니다.",
-  "python-quiz-game":
-    "Python 객체지향 프로그래밍 기반 터미널 상식 퀴즈 게임-본 프로젝트는 Python을 기반으로 개발한 터미널 환경의 상식 퀴즈 게임이다.",
-  "changwon-weather-analysis":
-    "창원 ASOS 지점 155의 일별 관측자료를 이용해 2021년부터 2025년까지의 기온과 강수량을 탐색·시각화한 프로젝트입니다."
-};
 const projectOrder = [
   "Ryu-jeongmin-portfolio",
   "mini_npu_complete",
@@ -444,7 +447,7 @@ function renderProjectState(type) {
 }
 
 function createProjectCard(repository, index) {
-  const { html_url, language, name, description } = repository;
+  const { html_url, language, name } = repository;
   const article = document.createElement("article");
   article.className = `project-card project-${projectAccents[index % projectAccents.length]}`;
 
@@ -475,11 +478,7 @@ function createProjectCard(repository, index) {
   const title = document.createElement("h3");
   title.textContent = name;
 
-  const descriptionElement = document.createElement("span");
-  descriptionElement.textContent =
-    projectDescriptions[name] || description || "설명이 아직 없습니다.";
-
-  body.append(category, title, descriptionElement);
+  body.append(category, title);
   card.append(top, body);
   article.appendChild(card);
 
