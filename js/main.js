@@ -5,7 +5,7 @@ const savedTheme = localStorage.getItem("theme");
 
 const applyTheme = (theme) => {
   const isDark = theme === "dark";
-  document.body.classList.toggle("dark-mode", isDark);
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
   themeLabel.textContent = isDark ? "Light" : "Dark";
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드 전환" : "다크 모드 전환");
 };
@@ -13,7 +13,7 @@ const applyTheme = (theme) => {
 applyTheme(savedTheme === "dark" ? "dark" : "light");
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(nextTheme);
   localStorage.setItem("theme", nextTheme);
 });
@@ -63,6 +63,46 @@ function typeEnglish(text, index = 0) {
 typeKorean(koreanText);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const header = document.querySelector("header");
+const backToTopButton = document.querySelector("#back-to-top");
+const navScrollThreshold = 60;
+const backToTopScrollThreshold = 300;
+const particleObserverThreshold = 0.1;
+
+function updateScrollUI() {
+  const scrollPosition = window.scrollY;
+  const hasScrolledPastNavThreshold = scrollPosition >= navScrollThreshold;
+  const shouldShowBackToTop = scrollPosition >= backToTopScrollThreshold;
+
+  header.classList.toggle("scrolled", hasScrolledPastNavThreshold);
+  backToTopButton.classList.toggle("visible", shouldShowBackToTop);
+  backToTopButton.setAttribute("aria-hidden", String(!shouldShowBackToTop));
+  backToTopButton.tabIndex = shouldShowBackToTop ? 0 : -1;
+}
+
+let scrollFrame;
+
+window.addEventListener("scroll", () => {
+  if (scrollFrame) {
+    return;
+  }
+
+  scrollFrame = requestAnimationFrame(() => {
+    updateScrollUI();
+    scrollFrame = undefined;
+  });
+}, { passive: true });
+
+backToTopButton.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: reduceMotion.matches ? "auto" : "smooth"
+  });
+});
+
+updateScrollUI();
+
 function createParticleSystem(section, canvas, originXRatio) {
   const context = canvas.getContext("2d");
   let particles = [];
@@ -207,13 +247,16 @@ function createParticleSystem(section, canvas, originXRatio) {
     context.clearRect(0, 0, width, height);
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      start();
-    } else {
-      stop();
-    }
-  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        start();
+      } else {
+        stop();
+      }
+    },
+    { threshold: particleObserverThreshold }
+  );
 
   observer.observe(section);
   window.addEventListener("resize", resizeCanvas);
@@ -401,9 +444,13 @@ function renderProjectState(type) {
 }
 
 function createProjectCard(repository, index) {
+  const { html_url, language, name, description } = repository;
+  const article = document.createElement("article");
+  article.className = `project-card project-${projectAccents[index % projectAccents.length]}`;
+
   const card = document.createElement("a");
-  card.className = `project-card project-${projectAccents[index % projectAccents.length]}`;
-  card.href = repository.html_url;
+  card.className = "project-card-link";
+  card.href = html_url;
   card.target = "_blank";
   card.rel = "noopener noreferrer";
 
@@ -423,19 +470,20 @@ function createProjectCard(repository, index) {
   const body = document.createElement("div");
 
   const category = document.createElement("p");
-  category.textContent = repository.language || "GitHub Repository";
+  category.textContent = language || "GitHub Repository";
 
   const title = document.createElement("h3");
-  title.textContent = repository.name;
+  title.textContent = name;
 
-  const description = document.createElement("span");
-  description.textContent =
-    projectDescriptions[repository.name] || repository.description || "설명이 아직 없습니다.";
+  const descriptionElement = document.createElement("span");
+  descriptionElement.textContent =
+    projectDescriptions[name] || description || "설명이 아직 없습니다.";
 
-  body.append(category, title, description);
+  body.append(category, title, descriptionElement);
   card.append(top, body);
+  article.appendChild(card);
 
-  return card;
+  return article;
 }
 
 async function loadGitHubProjects() {
@@ -474,9 +522,8 @@ async function loadGitHubProjects() {
       return;
     }
 
-    visibleRepositories.forEach((repository, index) => {
-      projectList.appendChild(createProjectCard(repository, index));
-    });
+    const projectCards = visibleRepositories.map(createProjectCard);
+    projectList.append(...projectCards);
   } catch (error) {
     console.error(error);
     renderProjectState("error");
@@ -487,10 +534,64 @@ loadGitHubProjects();
 
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
+const formFields = ["name", "email", "message"];
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getFieldError(field) {
+  const value = field.value.trim();
+
+  if (!value) {
+    return {
+      name: "이름을 입력해 주세요.",
+      email: "이메일을 입력해 주세요.",
+      message: "메시지를 입력해 주세요."
+    }[field.name];
+  }
+
+  if (field.name === "email" && !emailPattern.test(value)) {
+    return "올바른 이메일 형식으로 입력해 주세요.";
+  }
+
+  return "";
+}
+
+function validateField(field) {
+  const error = getFieldError(field);
+  const errorElement = document.querySelector(`#${field.name}-error`);
+
+  field.setAttribute("aria-invalid", String(Boolean(error)));
+  errorElement.textContent = error;
+
+  return !error;
+}
+
+formFields.forEach((fieldName) => {
+  const field = contactForm.elements[fieldName];
+  field.addEventListener("input", () => {
+    validateField(field);
+    formStatus.textContent = "";
+  });
+});
 
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  const isValid = formFields
+    .map((fieldName) => validateField(contactForm.elements[fieldName]))
+    .every(Boolean);
+
+  if (!isValid) {
+    formStatus.textContent = "입력 내용을 확인해 주세요.";
+    const firstInvalidField = contactForm.querySelector('[aria-invalid="true"]');
+    firstInvalidField.focus();
+    return;
+  }
+
   const name = contactForm.elements.name.value.trim();
   formStatus.textContent = `${name}님, 메시지가 정상적으로 접수되었습니다.`;
   contactForm.reset();
+
+  formFields.forEach((fieldName) => {
+    contactForm.elements[fieldName].removeAttribute("aria-invalid");
+  });
 });

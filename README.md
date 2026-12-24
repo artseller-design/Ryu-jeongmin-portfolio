@@ -56,6 +56,9 @@ Ryu-jeongmin-portfolio/
 └── README.md
 ```
 
+이미지는 현재 `assets/` 폴더에서 관리합니다. 별도의 `images/` 폴더는 요구사항이 아니며,
+새 이미지는 `assets/` 아래에 추가한 뒤 HTML 또는 JavaScript 경로를 함께 수정합니다.
+
 ## 커스터마이징
 
 ### 개인 정보와 문구
