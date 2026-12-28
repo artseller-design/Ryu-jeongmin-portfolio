@@ -1,4 +1,3 @@
-
 const themeToggle = document.querySelector("#theme-toggle");
 const themeLabel = document.querySelector("#theme-label");
 const savedTheme = localStorage.getItem("theme");
@@ -27,12 +26,16 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
 });
 
-navMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "메뉴 열기");
-  });
+navMenu.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+
+  if (!link || !navMenu.contains(link)) {
+    return;
+  }
+
+  navMenu.classList.remove("active");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "메뉴 열기");
 });
 
 const koreanText = "예술과 행정, 복지와 기술을 연결하는 사람.";
@@ -81,6 +84,12 @@ if (reduceMotion.matches) {
   typeSignature(signatureText);
 }
 
+const STATE = {
+  scrollFrame: null,
+  galleryIndex: 0,
+  galleryTimer: null,
+  gallerySweepTimer: null
+};
 const header = document.querySelector("header");
 const backToTopButton = document.querySelector("#back-to-top");
 const navScrollThreshold = 60;
@@ -98,16 +107,14 @@ function updateScrollUI() {
   backToTopButton.tabIndex = shouldShowBackToTop ? 0 : -1;
 }
 
-let scrollFrame;
-
 window.addEventListener("scroll", () => {
-  if (scrollFrame) {
+  if (STATE.scrollFrame) {
     return;
   }
 
-  scrollFrame = requestAnimationFrame(() => {
+  STATE.scrollFrame = requestAnimationFrame(() => {
     updateScrollUI();
-    scrollFrame = undefined;
+    STATE.scrollFrame = null;
   });
 }, { passive: true });
 
@@ -308,8 +315,7 @@ const galleryPhotos = Array.from({ length: 8 }, (_, index) => ({
 const gallery = document.querySelector(".hero-gallery");
 const galleryImage = document.querySelector("#gallery-image");
 const gallerySweep = document.querySelector(".gallery-sweep");
-let galleryIndex = 0;
-let galleryTimer;
+
 
 const galleryPreloads = galleryPhotos.map((photo) => {
   const preload = new Image();
@@ -328,7 +334,7 @@ async function showGalleryPhoto(index) {
     await galleryPreloads[index];
 
     setTimeout(() => {
-      galleryIndex = index;
+      STATE.galleryIndex = index;
       galleryImage.src = galleryPhotos[index].src;
       galleryImage.alt = galleryPhotos[index].alt;
 
@@ -343,15 +349,15 @@ async function showGalleryPhoto(index) {
 }
 
 function startGallery() {
-  clearInterval(galleryTimer);
-  galleryTimer = setInterval(() => {
-    showGalleryPhoto((galleryIndex + 1) % galleryPhotos.length);
+  clearInterval(STATE.galleryTimer);
+  STATE.galleryTimer = setInterval(() => {
+    showGalleryPhoto((STATE.galleryIndex + 1) % galleryPhotos.length);
   }, 3200);
 }
 
-gallery.addEventListener("mouseenter", () => clearInterval(galleryTimer));
+gallery.addEventListener("mouseenter", () => clearInterval(STATE.galleryTimer));
 gallery.addEventListener("mouseleave", startGallery);
-gallery.addEventListener("focusin", () => clearInterval(galleryTimer));
+gallery.addEventListener("focusin", () => clearInterval(STATE.galleryTimer));
 gallery.addEventListener("focusout", startGallery);
 
 function triggerGallerySweep() {
@@ -364,17 +370,15 @@ gallerySweep.addEventListener("animationend", () => {
   gallerySweep.classList.remove("is-sweeping");
 });
 
-let gallerySweepTimer;
-
 function startGallerySweep() {
-  clearInterval(gallerySweepTimer);
+  clearInterval(STATE.gallerySweepTimer);
   triggerGallerySweep();
-  gallerySweepTimer = setInterval(triggerGallerySweep, 4200);
+  STATE.gallerySweepTimer = setInterval(triggerGallerySweep, 4200);
 }
 
-gallery.addEventListener("mouseenter", () => clearInterval(gallerySweepTimer));
+gallery.addEventListener("mouseenter", () => clearInterval(STATE.gallerySweepTimer));
 gallery.addEventListener("mouseleave", startGallerySweep);
-gallery.addEventListener("focusin", () => clearInterval(gallerySweepTimer));
+gallery.addEventListener("focusin", () => clearInterval(STATE.gallerySweepTimer));
 gallery.addEventListener("focusout", startGallerySweep);
 
 startGallery();
