@@ -594,3 +594,25 @@ contactForm.addEventListener("submit", (event) => {
     contactForm.elements[fieldName].removeAttribute("aria-invalid");
   });
 });
+
+
+// textContent 활용
+const signature = document.querySelector("#hero-signature");
+
+if (signature) {
+  signature.textContent = "Ryu Jeongmin";
+}
+
+// innerHTML 활용
+const aboutContent = document.querySelector(".about-content");
+
+if (aboutContent) {
+  aboutContent.innerHTML = `
+    <p class="about-lead">
+      예술의 감수성과 행정의 구조를 이해합니다.
+    </p>
+    <p>
+      복지와 기술의 접점에서 사람에게 필요한 경험을 설계합니다.
+    </p>
+  `;
+}
