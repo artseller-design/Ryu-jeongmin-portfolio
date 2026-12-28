@@ -490,7 +490,9 @@ prefers-reduced-motion   움직임을 줄이려는 사용자 설정 고려
 또한 메뉴와 버튼의 동작을 명확하게 구분하고, 화면 크기에 관계없이 주요
 콘텐츠에 접근할 수 있도록 구성합니다.
 
-11. 프로젝트 폴더 구조
+## 11. 프로젝트 폴더 구조
+
+```text
 Ryu-jeongmin-portfolio/
 │
 ├── index.html
@@ -503,44 +505,47 @@ Ryu-jeongmin-portfolio/
 │
 ├── assets/
 │   ├── hero-background.jpg
-<<<<<<< HEAD
-=======
 │   │
->>>>>>> 76cda8d (docs: update portfolio README)
 │   └── gallery/
 │       ├── photo-01.jpg
->>>>>>> 
 │       ├── photo-02.jpg
-
 │       ├── photo-03.jpg
-
 │       ├── photo-04.jpg
-
 │       ├── photo-05.jpg
-
 │       ├── photo-06.jpg
-
 │       ├── photo-07.jpg
-
 │       └── photo-08.jpg
 │
 └── README.md
-  파일 및 폴더        역할
-  index.html        웹페이지의 기본 구조와 콘텐츠
-css/style.css     색상, 폰트, 레이아웃, 반응형 및 애니메이션 스타일
-js/main.js        DOM 조작, 이벤트, 인터랙션, API 요청 등
-assets/           배경 및 이미지 리소스
-assets/gallery/   갤러리 이미지
-README.md         프로젝트 설명 및 실행 안내
-12. 실행 방법
-12.1 저장소 내려받기
+```
+
+### 11.1 파일 및 폴더 역할
+
+| 파일 및 폴더 | 역할 |
+|---|---|
+| `index.html` | 웹페이지의 기본 구조와 콘텐츠 |
+| `css/style.css` | 색상, 폰트, 레이아웃, 반응형 및 애니메이션 스타일 |
+| `js/main.js` | DOM 조작, 이벤트, 인터랙션, API 요청 등 |
+| `assets/` | 배경 및 이미지 리소스 |
+| `assets/gallery/` | 갤러리 이미지 |
+| `README.md` | 프로젝트 설명 및 실행 안내 |
+
+## 12. 실행 방법
+
+### 12.1 저장소 내려받기
+
 GitHub 저장소를 복제하거나 ZIP 파일로 내려받습니다.
+
+```bash
 git clone https://github.com/artseller-design/Ryu-jeongmin-portfolio.git
-12.2 VS Code에서 열기
-1. Visual Studio Code를 실행합니다.
-2. Ryu-jeongmin-portfolio 폴더를 엽니다.
-3. index.html 파일이 있는지 확인합니다.
-4. Live Server 확장 프로그램을 설치하거나 활성화합니다.
+```
+
+### 12.2 VS Code에서 열기
+
+1. VS Code를 실행합니다.
+2. `파일 → 폴더 열기`를 선택합니다.
+3. 내려받은 `Ryu-jeongmin-portfolio` 폴더를 엽니다.
+4. `index.html` 파일을 Live Server로 실행합니다.
 12.3 웹페이지 실행
 1. VS Code에서 index.html 파일을 엽니다.
 2. 마우스 오른쪽 버튼을 클릭합니다.
