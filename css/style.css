@@ -8,9 +8,13 @@
   --border: #d8d5ca;
   --sand: #d7bd8d;
   --clay: #b87a59;
-  --content-width: 1120px;
+    --content-width: 1120px;
   --section-height: 72vh;
   --gallery-fill: rgba(255, 253, 248, 0.82);
+
+  /* 폰트 변수 */
+  --font-main: Arial, "Helvetica Neue", sans-serif;
+  --font-signature: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
 }
 
 * {
@@ -26,7 +30,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-family: var(--font-main);
   line-height: 1.7;
   transition: background-color 0.3s, color 0.3s;
 }
@@ -1114,7 +1118,7 @@ footer a {
   font-weight: 800;
 }
 
-body[data-theme="dark"] {
+body.dark-mode {
   --bg: #23251f;
   --surface: #2d3028;
   --text: #f2efe5;
@@ -1127,35 +1131,35 @@ body[data-theme="dark"] {
   --gallery-fill: rgba(45, 48, 40, 0.86);
 }
 
-body[data-theme="dark"] header {
+body.dark-mode header {
   background: rgba(35, 37, 31, 0.92);
 }
 
-body[data-theme="dark"] header.scrolled {
+body.dark-mode header.scrolled {
   background: rgba(35, 37, 31, 0.98);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
 }
 
-body[data-theme="dark"] .hero-background {
+body.dark-mode .hero-background {
   background: var(--bg);
 }
 
-body[data-theme="dark"] .hero-background::after {
+body.dark-mode .hero-background::after {
   background: rgba(35, 37, 31, 0.58);
 }
 
-body[data-theme="dark"] .hero-gallery {
+body.dark-mode .hero-gallery {
   border-color: transparent;
 }
 
-body[data-theme="dark"] #about::before {
+body.dark-mode #about::before {
   border-color: rgba(114, 214, 255, 0.18);
   box-shadow:
     0 0 0 46px rgba(114, 214, 255, 0.035),
     0 0 0 92px rgba(114, 214, 255, 0.02);
 }
 
-body[data-theme="dark"] #about::after {
+body.dark-mode #about::after {
   background-image: radial-gradient(
     circle,
     rgba(172, 185, 140, 0.26) 1.5px,
@@ -1163,27 +1167,27 @@ body[data-theme="dark"] #about::after {
   );
 }
 
-body[data-theme="dark"] .about-particles,
-body[data-theme="dark"] .contact-particles {
+body.dark-mode .about-particles,
+body.dark-mode .contact-particles {
   mix-blend-mode: screen;
   filter: brightness(1.18);
 }
 
-body[data-theme="dark"] .project-card div > span {
+body.dark-mode .project-card div > span {
   color: rgba(242, 239, 229, 0.72);
 }
 
-body[data-theme="dark"] .project-sand {
+body.dark-mode .project-sand {
   background: #665940;
 }
 
-body[data-theme="dark"] .project-clay {
+body.dark-mode .project-clay {
   background: #65483b;
 }
 
-body[data-theme="dark"] .project-sage:hover,
-body[data-theme="dark"] .project-sand:hover,
-body[data-theme="dark"] .project-clay:hover {
+body.dark-mode .project-sage:hover,
+body.dark-mode .project-sand:hover,
+body.dark-mode .project-clay:hover {
   background: #d65b86;
 }
 
@@ -1279,7 +1283,7 @@ section {
   background-size: 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+  font-family: var(--font-signature);
   font-size: clamp(38px, 10vw, 44px);
   font-weight: 700;
   line-height: 1.2;

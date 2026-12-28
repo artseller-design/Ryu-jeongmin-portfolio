@@ -5,7 +5,7 @@ const savedTheme = localStorage.getItem("theme");
 
 const applyTheme = (theme) => {
   const isDark = theme === "dark";
-  document.body.dataset.theme = isDark ? "dark" : "light";
+  document.body.classList.toggle("dark-mode", isDark);
   themeLabel.textContent = isDark ? "Light" : "Dark";
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드 전환" : "다크 모드 전환");
 };
@@ -13,7 +13,7 @@ const applyTheme = (theme) => {
 applyTheme(savedTheme === "dark" ? "dark" : "light");
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+  const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
   applyTheme(nextTheme);
   localStorage.setItem("theme", nextTheme);
 });
