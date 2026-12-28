@@ -945,6 +945,8 @@ GitHub API 응답 데이터에서 필요한 속성을 간결하게 추출한다.
 
 ---
 
+
+
 # 11. GitHub REST API 연동
 
 ## 11.1 API 연동 목적
@@ -1185,7 +1187,14 @@ http://localhost:8000
 - [ ] `fetch()`와 `async/await`를 사용하는가?
 - [ ] `try/catch`로 오류를 처리하는가?
 
----
+### 이벤트 처리 방식
+
+- HTML 인라인 `onclick` 대신 JavaScript의 `addEventListener()`를 사용하여 HTML 구조와 이벤트 처리 로직을 분리하였다.
+- 이벤트 위임(Event Delegation)을 적용하여 부모 요소에서 자식 요소의 클릭 이벤트를 처리함으로써 이벤트 등록 코드를 간결하게 구성하였다.
+- `clearInterval()`을 활용하여 기존 타이머를 정리한 후 새로운 타이머를 등록하고, `requestAnimationFrame()`을 활용하여 스크롤 이벤트에 따른 불필요한 반복 작업을 제어하였다.
+- 이러한 방식을 통해 코드의 가독성, 유지보수성 및 이벤트 처리 효율성을 높이고자 하였다.
+
+
 
 # 16. 배포 및 제출 자료
 
