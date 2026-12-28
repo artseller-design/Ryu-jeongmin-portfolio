@@ -1,94 +1,859 @@
-# Ryu Jeongmin Portfolio
+# Ryu Jeongmin | Personal Portfolio
 
-예술과 행정, 복지와 기술의 접점에서 사람에게 필요한 경험을 설계하는 류정민의 개인 포트폴리오입니다.
+**HTML5 · CSS3 · Vanilla JavaScript · GitHub REST API**
 
-## 주요 기능
+> 나를 소개하고 다양한 경험과 역량을 공유하는 반응형 개인 포트폴리오 웹사이트
 
-- 반응형 레이아웃과 모바일 내비게이션
-- 라이트/다크 테마 전환 및 선택 상태 저장
-- 타이핑 애니메이션과 자동 전환되는 프로필 갤러리
-- GitHub API를 활용한 공개 프로젝트 목록 표시
-- 프로젝트 로딩, 빈 상태, 오류 및 재시도 UI
-- 접근성을 고려한 메뉴 상태, 라이브 영역 및 대체 텍스트
+---
 
-## 기술 스택
+# 1. 프로젝트 개요
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GitHub REST API
+| 항목 | 내용 |
+|---|---|
+| 분야 | AI/SW 기초 |
+| 구분 | 웹 기초와 프런트엔드 |
+| 학습시간 | 80시간 |
+| 필수/선택 | 필수 |
+| 과제명 | 나를 소개하는 웹페이지 처음부터 만들기 |
+| 프로젝트명 | Ryu Jeongmin Portfolio |
+| 개발 언어 | HTML5, CSS3, JavaScript |
+| 개발 환경 | Visual Studio Code |
+| API | GitHub REST API |
+| 버전 관리 | Git, GitHub |
+| 실행 브라우저 | Google Chrome |
 
-별도의 프레임워크나 빌드 도구를 사용하지 않는 정적 웹사이트입니다.
+## 1.1 프로젝트 소개
 
-## 실행 방법
+본 프로젝트는 HTML, CSS, JavaScript를 활용하여 처음부터 제작한 개인 포트폴리오 웹사이트이다.
 
-### 1. 저장소 클론
+개인의 소개와 역량, 프로젝트 경험을 효과적으로 전달하기 위해 Hero, About, Skills, Projects, Contact, Footer 영역으로 구성하였다.
 
-```bash
-git clone https://github.com/artseller-design/Ryu-jeongmin-portfolio.git
-cd Ryu-jeongmin-portfolio
-```
+별도의 프런트엔드 프레임워크 없이 순수 HTML, CSS, JavaScript를 사용하여 웹페이지의 구조와 디자인, 사용자 인터랙션을 구현하였다.
 
-### 2. 로컬 서버 실행
+또한 GitHub REST API를 연동하여 공개 저장소 데이터를 가져오고, 데이터를 요청하는 과정에서 발생하는 로딩, 성공, 오류, 빈 상태를 구분하여 화면에 표시하도록 구성하였다.
 
-Python이 설치되어 있다면 다음 명령을 실행합니다.
+본 프로젝트의 핵심은 다음과 같다.
 
-```bash
-python -m http.server 8000
-```
+- HTML 시맨틱 태그를 활용한 웹페이지 구조 설계
+- CSS Flexbox와 Grid를 활용한 레이아웃 구성
+- 다양한 화면 크기에 대응하는 반응형 웹 구현
+- JavaScript DOM 조작과 이벤트 처리
+- GitHub API를 활용한 외부 데이터 연동
+- 사용자 이벤트에 따른 상태 변경과 화면 렌더링
 
-브라우저에서 `http://localhost:8000`을 열면 사이트를 확인할 수 있습니다.
+---
 
-> `index.html`을 직접 열어도 대부분의 화면은 동작하지만, GitHub API 요청과 같은 브라우저 보안 정책을 고려해 로컬 서버 사용을 권장합니다.
+# 2. 프로젝트 제작 목적
 
-## 프로젝트 구조
+## 2.1 웹페이지 구조 설계
+
+HTML5의 시맨틱 요소를 활용하여 웹페이지의 영역과 콘텐츠를 의미에 맞게 구분하고 구조화한다.
+
+## 2.2 반응형 웹 디자인 구현
+
+CSS의 Flexbox와 Grid를 활용하여 모바일, 태블릿, 데스크톱 환경에서 콘텐츠가 적절하게 배치되도록 구현한다.
+
+## 2.3 JavaScript 기초 개념 학습
+
+DOM 요소 선택, 이벤트 등록, 클래스 변경, 텍스트 수정 등을 통해 사용자의 동작에 반응하는 웹페이지를 구현한다.
+
+## 2.4 외부 API 연동
+
+GitHub REST API를 활용하여 실제 공개 저장소 데이터를 가져오고, 비동기 데이터 처리 과정을 이해한다.
+
+## 2.5 상태 관리와 렌더링 이해
+
+사용자 이벤트에 따라 내부 상태가 변경되고, 변경된 상태가 DOM 조작을 통해 화면에 반영되는 과정을 구현한다.
+
+**사용자 이벤트 → 상태 변경 → DOM 업데이트 → 화면 변화**
+
+---
+
+# 3. 개발 환경 및 기술 스택
+
+| 기술 | 활용 내용 |
+|---|---|
+| HTML5 | 웹페이지 구조 및 시맨틱 마크업 |
+| CSS3 | 디자인, 레이아웃, 반응형 스타일 |
+| JavaScript | 사용자 이벤트 및 동적 기능 구현 |
+| DOM API | HTML 요소 선택 및 조작 |
+| Fetch API | 외부 데이터 요청 |
+| GitHub REST API | 공개 저장소 정보 조회 |
+| LocalStorage | 다크 모드 설정 저장 |
+| Canvas API | 입자 애니메이션 구현 |
+| Intersection Observer | 화면 노출 여부 확인 |
+| Visual Studio Code | 코드 작성 및 개발 |
+| Live Server | 로컬 웹페이지 실행 |
+| Git / GitHub | 소스 코드 관리 |
+
+## 3.1 개발 제약 조건
+
+본 프로젝트는 과제에서 제시한 개발 환경과 제약 조건에 따라 순수 HTML, CSS, JavaScript를 중심으로 제작하였다.
+
+- React 사용하지 않음
+- Vue 사용하지 않음
+- Angular 사용하지 않음
+- jQuery 사용하지 않음
+- Bootstrap 사용하지 않음
+- Tailwind CSS 사용하지 않음
+- HTML, CSS, JavaScript 파일 분리
+- JavaScript에서 `const`, `let` 사용
+- HTML 인라인 `onclick` 대신 `addEventListener()` 사용
+- 인라인 CSS 대신 외부 스타일시트 사용
+
+---
+
+# 4. 프로젝트 폴더 구조
 
 ```text
 Ryu-jeongmin-portfolio/
-├── index.html          # 페이지 구조와 콘텐츠
+│
+├── index.html
+│
 ├── css/
-│   └── style.css       # 전체 스타일, 테마, 반응형 레이아웃
+│   └── style.css
+│
 ├── js/
-│   └── main.js         # 테마, 메뉴, 타이핑, 갤러리, GitHub 프로젝트
+│   └── main.js
+│
 ├── assets/
 │   ├── hero-background.jpg
-│   └── gallery/        # 프로필 갤러리 이미지 8장
+│   └── gallery/
+│       ├── photo-01.jpg
+│       ├── photo-02.jpg
+│       ├── photo-03.jpg
+│       ├── photo-04.jpg
+│       ├── photo-05.jpg
+│       ├── photo-06.jpg
+│       ├── photo-07.jpg
+│       └── photo-08.jpg
+│
 └── README.md
 ```
 
-이미지는 현재 `assets/` 폴더에서 관리합니다. 별도의 `images/` 폴더는 요구사항이 아니며,
-새 이미지는 `assets/` 아래에 추가한 뒤 HTML 또는 JavaScript 경로를 함께 수정합니다.
+## 4.1 파일별 역할
 
-## 커스터마이징
+### index.html
 
-### 개인 정보와 문구
+웹페이지의 기본 구조를 담당한다.
 
-메인 소개, About, Contact 문구는 [index.html](index.html)에서 수정합니다.
+- Header 및 Navigation
+- Hero 영역
+- About 영역
+- Skills 영역
+- Projects 영역
+- Contact 영역
+- Footer 영역
+- CSS 및 JavaScript 파일 연결
 
-### 테마와 레이아웃
+### css/style.css
 
-색상 변수, 폰트, 간격, 반응형 스타일은 [css/style.css](css/style.css)를 수정합니다.
+웹사이트의 시각적 표현을 담당한다.
 
-### 프로필 갤러리
+- 색상 및 디자인 변수
+- 글꼴과 텍스트 스타일
+- Flexbox 및 Grid 레이아웃
+- 버튼과 카드 디자인
+- 라이트 및 다크 테마
+- 반응형 화면 구성
+- Hover 및 Transition 효과
+- 애니메이션 스타일
 
-갤러리 이미지는 `assets/gallery/photo-01.jpg`부터 `photo-08.jpg`까지 사용합니다. 이미지 수를 변경하려면 [js/main.js](js/main.js)의 `galleryPhotos` 배열과 이미지 파일명을 함께 수정해야 합니다.
+### js/main.js
 
-### GitHub 프로젝트
+사용자 이벤트와 동적 기능을 담당한다.
 
-[js/main.js](js/main.js)의 `githubUsername` 값을 원하는 GitHub 사용자명으로 변경하면 해당 사용자의 공개 저장소를 가져옵니다.
+- 다크 모드 전환
+- 모바일 메뉴 제어
+- 타이핑 애니메이션
+- 스크롤 이벤트
+- Canvas 입자 효과
+- 이미지 갤러리
+- GitHub API 데이터 요청
+- 프로젝트 카드 생성
+- 폼 유효성 검사
 
-현재 로직은 다음 조건에 맞는 저장소를 최신 업데이트 순으로 최대 6개 표시합니다.
+### assets/
 
-- 사용자가 소유한 저장소
-- 포크 저장소 제외
-- 아카이브 저장소 제외
+메인 배경 이미지와 프로필 갤러리 이미지 파일을 관리한다.
 
-GitHub API 요청이 실패하면 오류 상태와 재시도 버튼이 표시됩니다.
+---
 
-## 연락 폼 동작
+# 5. HTML 구조 및 시맨틱 마크업
 
-현재 연락 폼은 프론트엔드 데모이며, 제출 시 서버로 데이터를 전송하지 않고 화면에 접수 완료 메시지만 표시합니다. 실제 메시지 수신 기능이 필요하면 Formspree, Netlify Forms 또는 별도 백엔드 연동을 추가해야 합니다.
+## 5.1 시맨틱 태그 활용
 
-## 라이선스
+웹페이지의 콘텐츠를 의미와 역할에 따라 구분하기 위해 시맨틱 HTML 요소를 활용하였다.
 
-개인 포트폴리오 프로젝트입니다. 이미지와 콘텐츠의 사용 권리는 해당 소유자에게 있습니다.
+| 태그 | 역할 |
+|---|---|
+| `<header>` | 페이지 상단 영역 |
+| `<nav>` | 내비게이션 메뉴 |
+| `<main>` | 주요 콘텐츠 영역 |
+| `<section>` | 주제별 콘텐츠 영역 |
+| `<article>` | 독립적인 콘텐츠 구성 |
+| `<footer>` | 페이지 하단 정보 |
+| `<form>` | 사용자 입력 폼 |
+| `<label>` | 입력 항목 설명 |
+| `<figure>` | 이미지 콘텐츠 구성 |
+
+### 시맨틱 태그 사용 목적
+
+- HTML 문서의 구조를 명확하게 표현한다.
+- 콘텐츠 영역별 역할을 구분한다.
+- 코드 가독성과 유지보수성을 높인다.
+- 웹 접근성 향상에 도움을 준다.
+
+## 5.2 주요 섹션 구성
+
+| 섹션 | 주요 콘텐츠 |
+|---|---|
+| Hero | 인사말, 자기소개, CTA 버튼 |
+| About | 자기소개 및 프로필 이미지 |
+| Skills | 개인 역량 및 기술 분야 |
+| Projects | GitHub API 기반 프로젝트 목록 |
+| Contact | 이름, 이메일, 메시지 입력 폼 |
+| Footer | 저작권 및 관련 링크 |
+
+## 5.3 내비게이션 앵커 링크
+
+각 메뉴를 클릭하면 해당 섹션으로 이동할 수 있도록 앵커 링크를 구성하였다.
+
+```html
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+```
+
+## 5.4 이미지 대체 텍스트
+
+이미지에 의미 있는 `alt` 속성을 적용하여 이미지가 표시되지 않는 상황에서도 콘텐츠의 의미를 전달하도록 하였다.
+
+## 5.5 폼 Label 연결
+
+입력 요소와 Label을 `for` 및 `id` 속성으로 연결하여 입력 항목을 명확하게 구분하도록 구성하였다.
+
+---
+
+# 6. CSS 스타일링 및 반응형 웹
+
+## 6.1 CSS 변수
+
+CSS 변수는 반복적으로 사용하는 디자인 값을 일관되게 관리하는 데 활용한다.
+
+```css
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --text: #222222;
+  --muted: #777777;
+  --accent: #d65b86;
+}
+```
+
+CSS 변수를 사용하면 색상과 디자인 값을 수정할 때 여러 선택자를 반복적으로 변경하지 않아도 된다.
+
+## 6.2 Flexbox
+
+Flexbox는 한 방향을 기준으로 요소를 배치하는 레이아웃 방식이다.
+
+내비게이션과 버튼 등 요소의 정렬에 활용한다.
+
+```css
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+```
+
+주요 활용 목적:
+
+- 로고와 메뉴 정렬
+- 요소 사이 간격 조절
+- 가로 및 세로 방향 배치
+- 화면 크기에 따른 정렬 변경
+
+## 6.3 CSS Grid
+
+Grid는 행과 열을 활용하는 2차원 레이아웃 방식이다.
+
+프로젝트 카드와 같은 반복적인 콘텐츠를 배치하는 데 적합하다.
+
+```css
+#project-list {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+}
+```
+
+주요 활용 목적:
+
+- 카드 형태의 콘텐츠 배치
+- 화면 너비에 따른 열 개수 조정
+- 일정한 간격 유지
+- 유연한 반응형 레이아웃 구성
+
+## 6.4 Flexbox와 Grid 비교
+
+| 구분 | Flexbox | Grid |
+|---|---|---|
+| 레이아웃 | 1차원 | 2차원 |
+| 배치 방향 | 행 또는 열 | 행과 열 |
+| 주요 목적 | 요소 정렬 | 콘텐츠 영역 배치 |
+| 활용 예시 | 내비게이션 | 프로젝트 카드 |
+
+## 6.5 반응형 디자인
+
+모바일, 태블릿, 데스크톱 등 다양한 화면 크기에서 웹사이트가 정상적으로 표시되도록 반응형 디자인을 고려하였다.
+
+주요 고려 요소:
+
+- 화면 너비에 따른 콘텐츠 배치
+- 모바일 내비게이션
+- 이미지 크기 조정
+- 텍스트 가독성
+- 카드 레이아웃 변경
+- 버튼과 입력 요소의 사용성
+
+## 6.6 Hover 및 Transition
+
+버튼과 프로젝트 카드에 마우스를 올렸을 때 시각적인 변화가 나타나도록 Hover 및 Transition 효과를 적용하였다.
+
+이를 통해 사용자에게 인터랙션 가능한 요소를 시각적으로 전달한다.
+
+---
+
+# 7. JavaScript DOM 및 이벤트 처리
+
+## 7.1 JavaScript 파일 연결
+
+HTML 문서에 외부 JavaScript 파일을 `defer` 속성과 함께 연결한다.
+
+```html
+<script src="js/main.js" defer></script>
+```
+
+`defer`는 HTML 문서의 파싱이 완료된 후 JavaScript를 실행하도록 한다.
+
+## 7.2 변수 선언
+
+`var` 대신 `const`와 `let`을 사용한다.
+
+```javascript
+const themeToggle = document.querySelector("#theme-toggle");
+let isMenuOpen = false;
+```
+
+- `const`: 재할당하지 않는 변수
+- `let`: 값이 변경될 수 있는 변수
+
+## 7.3 DOM 요소 선택
+
+`querySelector()`와 `querySelectorAll()`을 활용하여 HTML 요소를 선택한다.
+
+```javascript
+const themeToggle =
+  document.querySelector("#theme-toggle");
+
+const navLinks =
+  document.querySelectorAll("#nav-menu a");
+```
+
+## 7.4 이벤트 등록
+
+`addEventListener()`를 활용하여 사용자의 동작을 감지한다.
+
+```javascript
+themeToggle.addEventListener("click", () => {
+  // 테마 전환
+});
+```
+
+## 7.5 DOM 조작
+
+| 메서드 | 기능 |
+|---|---|
+| `textContent` | 텍스트 내용 변경 |
+| `createElement()` | HTML 요소 생성 |
+| `append()` | 자식 요소 추가 |
+| `appendChild()` | 자식 노드 추가 |
+| `replaceChildren()` | 기존 자식 요소 교체 |
+| `setAttribute()` | HTML 속성 변경 |
+| `classList.add()` | 클래스 추가 |
+| `classList.remove()` | 클래스 제거 |
+| `classList.toggle()` | 클래스 전환 |
+
+DOM 요소를 직접 생성하고 삽입하는 방식으로 동적인 화면을 구성하였다.
+
+---
+
+# 8. 주요 인터랙션 기능
+
+## 8.1 햄버거 메뉴
+
+모바일 화면에서 메뉴 버튼을 클릭하면 내비게이션이 나타나고, 다시 클릭하면 사라지도록 구성하였다.
+
+구현 과정:
+
+1. 메뉴 버튼 클릭
+2. click 이벤트 발생
+3. 메뉴 상태 변경
+4. CSS 클래스 변경
+5. 메뉴 표시 상태 변경
+6. `aria-expanded` 속성 갱신
+
+## 8.2 부드러운 스크롤
+
+내비게이션 메뉴 및 CTA 버튼을 통해 해당 섹션으로 이동할 수 있도록 구성하였다.
+
+## 8.3 스크롤 탑 버튼
+
+페이지를 일정 거리 이상 스크롤하면 최상단 이동 버튼이 표시된다.
+
+현재 설정 기준:
+
+| 기능 | 기준값 |
+|---|---:|
+| 헤더 스타일 변경 | 60px |
+| 최상단 이동 버튼 표시 | 300px |
+
+버튼을 클릭하면 페이지 최상단으로 이동한다.
+
+## 8.4 네비게이션 스타일 변경
+
+스크롤 위치가 60px 이상이 되면 헤더의 스타일을 변경한다.
+
+스크롤 이벤트를 감지하여 CSS 클래스를 변경하는 방식으로 구현하였다.
+
+## 8.5 다크 모드
+
+테마 버튼을 클릭하면 라이트 모드와 다크 모드가 전환된다.
+
+구현 흐름:
+
+1. 테마 버튼 클릭
+2. 현재 테마 확인
+3. 새로운 테마 결정
+4. HTML 테마 속성 변경
+5. LocalStorage에 설정 저장
+6. 새로고침 후 저장된 테마 적용
+
+## 8.6 타이핑 애니메이션
+
+Hero 영역에서 소개 문구가 한 글자씩 나타나도록 구현하였다.
+
+`setTimeout()`을 활용하여 문자열을 일정한 간격으로 표시한다.
+
+## 8.7 Canvas 입자 애니메이션
+
+Canvas API를 활용하여 입자 효과를 구현하였다.
+
+- 입자 객체 생성
+- 입자 위치 및 움직임 계산
+- 애니메이션 프레임 제어
+- 화면 크기 변경 대응
+- Intersection Observer 활용
+- 모션 감소 설정 고려
+
+## 8.8 프로필 이미지 갤러리
+
+프로필 이미지 배열을 활용하여 이미지가 전환되는 갤러리를 구현하였다.
+
+- 이미지 경로 배열 관리
+- 이미지 사전 로딩
+- 이미지 전환
+- 대체 텍스트 설정
+
+---
+
+# 9. 폼 유효성 검사
+
+Contact 영역에 이름, 이메일, 메시지를 입력하는 폼을 구성하였다.
+
+## 9.1 필수 입력값 검사
+
+다음 항목을 검증한다.
+
+- 이름 입력 여부
+- 이메일 입력 여부
+- 이메일 형식
+- 메시지 입력 여부
+
+## 9.2 실시간 검증
+
+`input` 이벤트를 활용하여 사용자가 입력 내용을 변경할 때 필드별 유효성을 확인한다.
+
+## 9.3 제출 이벤트 처리
+
+`submit` 이벤트가 발생하면 `event.preventDefault()`를 실행하여 브라우저의 기본 제출 동작을 방지한다.
+
+이후 JavaScript에서 입력값을 검증하고 결과를 처리한다.
+
+## 9.4 오류 메시지
+
+입력 항목별 오류 메시지를 해당 필드 근처에 표시한다.
+
+모든 검증을 통과하면 제출 완료 안내를 표시한다.
+
+※ 본 과제의 요구사항은 폼의 입력값 검증과 사용자 안내이며, 별도의 서버 전송 기능은 요구하지 않는다.
+
+---
+
+# 10. ES6+ 문법 및 배열 메서드
+
+## 10.1 화살표 함수
+
+화살표 함수는 함수를 간결하게 정의하는 문법이다.
+
+```javascript
+const applyTheme = (theme) => {
+  // 테마 적용
+};
+```
+
+이벤트 처리와 기능별 함수 작성에 활용한다.
+
+## 10.2 구조분해 할당
+
+객체의 속성을 개별 변수로 추출하는 문법이다.
+
+```javascript
+const {
+  html_url,
+  language,
+  name
+} = repository;
+```
+
+GitHub API 응답 데이터에서 필요한 속성을 간결하게 추출한다.
+
+## 10.3 배열 메서드
+
+| 메서드 | 기능 | 활용 목적 |
+|---|---|---|
+| `map()` | 배열 데이터 변환 | 프로젝트 데이터 처리 |
+| `filter()` | 조건에 맞는 요소 선택 | 저장소 필터링 |
+| `forEach()` | 배열 요소 순회 | 목록 처리 |
+| `every()` | 모든 조건 확인 | 폼 유효성 검사 |
+
+배열 메서드를 활용하면 반복문을 간결하게 작성하고 데이터를 효율적으로 처리할 수 있다.
+
+---
+
+# 11. GitHub REST API 연동
+
+## 11.1 API 연동 목적
+
+GitHub REST API를 활용하여 본인의 공개 저장소 정보를 가져오고 Projects 영역에 동적으로 표시한다.
+
+API 엔드포인트:
+
+```text
+https://api.github.com/users/{본인아이디}/repos
+```
+
+## 11.2 Fetch API
+
+`fetch()`를 사용하여 GitHub 서버에 데이터를 요청한다.
+
+```javascript
+const response = await fetch(apiUrl);
+const repositories = await response.json();
+```
+
+## 11.3 async/await
+
+API 요청이 완료될 때까지 기다린 후 응답 데이터를 처리한다.
+
+이를 통해 비동기 데이터 요청의 실행 순서를 이해하기 쉽게 구성한다.
+
+## 11.4 try/catch
+
+API 요청이나 데이터 처리 과정에서 발생하는 오류를 처리한다.
+
+## 11.5 프로젝트 데이터 처리 과정
+
+1. GitHub API 요청
+2. HTTP 응답 확인
+3. JSON 데이터 변환
+4. 저장소 데이터 필터링
+5. 프로젝트 표시 순서 정리
+6. 프로젝트 카드 생성
+7. DOM에 카드 삽입
+
+## 11.6 API 상태별 화면 처리
+
+| 상태 | 화면 표시 |
+|---|---|
+| Loading | 로딩 안내 및 로딩 표시 |
+| Success | 프로젝트 카드 목록 |
+| Error | 오류 안내 및 재시도 버튼 |
+| Empty | 표시할 프로젝트가 없다는 안내 |
+
+### Loading
+
+데이터를 요청하는 동안 로딩 상태를 표시한다.
+
+### Success
+
+정상적으로 데이터를 가져오면 프로젝트 카드 목록을 표시한다.
+
+### Error
+
+API 요청에 실패하면 오류 메시지를 표시하고 재시도할 수 있도록 한다.
+
+### Empty
+
+요청은 정상적으로 완료되었지만 표시할 프로젝트가 없는 경우 빈 상태 메시지를 표시한다.
+
+---
+
+# 12. 상태 변경과 화면 렌더링
+
+본 프로젝트는 사용자의 이벤트에 따라 상태가 변경되고, 변경된 상태가 화면에 반영되는 구조를 구현하였다.
+
+## 12.1 다크 모드
+
+```text
+테마 버튼 클릭
+       ↓
+현재 테마 확인
+       ↓
+테마 상태 변경
+       ↓
+HTML 테마 속성 변경
+       ↓
+CSS 스타일 변경
+       ↓
+LocalStorage 저장
+```
+
+## 12.2 GitHub API
+
+```text
+API 데이터 요청
+       ↓
+Loading 상태
+       ↓
+응답 데이터 확인
+       ↓
+Success / Error / Empty
+       ↓
+DOM 요소 생성 및 변경
+       ↓
+Projects 화면 갱신
+```
+
+## 12.3 폼 유효성 검사
+
+```text
+사용자 입력
+       ↓
+input 이벤트 발생
+       ↓
+입력값 검증
+       ↓
+유효성 상태 확인
+       ↓
+오류 메시지 변경
+       ↓
+화면에 검증 결과 표시
+```
+
+## 12.4 상태 관리의 학습 의미
+
+세 가지 기능을 통해 사용자 이벤트와 화면 변화의 관계를 이해할 수 있다.
+
+이러한 개념은 이후 React에서 학습하는 State와 Rendering의 기초가 된다.
+
+---
+
+# 13. 웹 접근성 및 사용자 경험
+
+웹사이트를 보다 편리하게 이용할 수 있도록 다음 사항을 고려하였다.
+
+| 속성 및 기능 | 목적 |
+|---|---|
+| `alt` | 이미지 대체 텍스트 |
+| `aria-label` | 버튼의 목적 설명 |
+| `aria-expanded` | 메뉴 열림 및 닫힘 상태 |
+| `aria-invalid` | 입력 오류 상태 |
+| `aria-describedby` | 입력 요소와 설명 연결 |
+| `aria-live` | 화면 상태 변경 안내 |
+| `aria-hidden` | 장식 요소의 보조 기술 노출 제어 |
+| `prefers-reduced-motion` | 사용자의 모션 감소 설정 고려 |
+
+---
+
+# 14. 실행 방법
+
+## 14.1 GitHub 저장소 복제
+
+```bash
+git clone https://github.com/artseller-design/Ryu-jeongmin-portfolio.git
+```
+
+## 14.2 프로젝트 폴더 이동
+
+```bash
+cd Ryu-jeongmin-portfolio
+```
+
+## 14.3 VS Code에서 프로젝트 열기
+
+```bash
+code .
+```
+
+## 14.4 Live Server 실행
+
+1. VS Code 탐색기에서 `index.html` 선택
+2. 마우스 오른쪽 버튼 클릭
+3. `Open with Live Server` 선택
+4. 브라우저에서 웹사이트 확인
+
+## 14.5 Python 로컬 서버 실행
+
+Live Server 대신 Python 서버를 사용할 수도 있다.
+
+```bash
+py -m http.server 8000
+```
+
+브라우저 주소:
+
+```text
+http://localhost:8000
+```
+
+---
+
+# 15. 테스트 및 확인 항목
+
+## 15.1 화면 및 반응형
+
+- [ ] 모바일 화면에서 정상적으로 표시되는가?
+- [ ] 태블릿 화면에서 레이아웃이 적절하게 변경되는가?
+- [ ] 데스크톱 화면에서 정상적으로 표시되는가?
+- [ ] 이미지가 정상적으로 로딩되는가?
+- [ ] 각 섹션의 이동이 정상적으로 이루어지는가?
+
+## 15.2 인터랙션
+
+- [ ] 햄버거 메뉴가 열리고 닫히는가?
+- [ ] 부드러운 스크롤이 작동하는가?
+- [ ] 스크롤 60px 이상에서 헤더 스타일이 변경되는가?
+- [ ] 스크롤 300px 이상에서 최상단 버튼이 나타나는가?
+- [ ] 최상단 버튼이 정상적으로 작동하는가?
+- [ ] 다크 모드가 전환되는가?
+- [ ] 새로고침 후 테마 설정이 유지되는가?
+- [ ] 타이핑 애니메이션이 작동하는가?
+
+## 15.3 폼 유효성 검사
+
+- [ ] 이름 필수 입력값을 검증하는가?
+- [ ] 이메일 필수 입력값을 검증하는가?
+- [ ] 이메일 형식을 검증하는가?
+- [ ] 메시지 필수 입력값을 검증하는가?
+- [ ] 오류 메시지가 개별 필드 근처에 표시되는가?
+- [ ] 제출 시 기본 동작이 방지되는가?
+- [ ] 정상 입력 시 성공 메시지가 표시되는가?
+
+## 15.4 GitHub API
+
+- [ ] GitHub API 요청이 정상적으로 이루어지는가?
+- [ ] 로딩 상태가 표시되는가?
+- [ ] 프로젝트 카드가 표시되는가?
+- [ ] 오류 상태가 표시되는가?
+- [ ] 재시도 버튼이 작동하는가?
+- [ ] 빈 상태가 표시되는가?
+
+## 15.5 JavaScript
+
+- [ ] `querySelector()`를 사용하는가?
+- [ ] `querySelectorAll()`을 사용하는가?
+- [ ] `addEventListener()`를 사용하는가?
+- [ ] `const`, `let`을 사용하는가?
+- [ ] 화살표 함수를 사용하는가?
+- [ ] 구조분해 할당을 사용하는가?
+- [ ] 배열 메서드를 사용하는가?
+- [ ] `fetch()`와 `async/await`를 사용하는가?
+- [ ] `try/catch`로 오류를 처리하는가?
+
+---
+
+# 16. 배포 및 제출 자료
+
+## 16.1 GitHub 저장소
+
+프로젝트 소스 코드는 GitHub 저장소에서 관리한다.
+
+Repository:
+
+https://github.com/artseller-design/Ryu-jeongmin-portfolio
+
+## 16.2 GitHub Pages
+
+GitHub Pages를 활용하여 웹사이트를 외부에서 접속할 수 있도록 배포한다.
+
+배포 URL:
+
+[GitHub Pages 배포 주소 입력]
+
+## 16.3 제출용 스크린샷
+
+다음 화면을 캡처하여 제출 자료에 포함한다.
+
+1. 데스크톱 전체 화면
+2. 모바일 화면
+3. 다크 모드 화면
+4. GitHub API 프로젝트 카드 화면
+5. 폼 유효성 검사 화면
+
+---
+
+# 17. 프로젝트 학습 성과
+
+본 프로젝트를 통해 웹 개발의 기본 구성 요소인 HTML, CSS, JavaScript의 역할과 상호작용 방식을 실제 웹사이트 제작 과정에 적용하였다.
+
+특히 다음과 같은 기술을 학습하고 구현하였다.
+
+1. HTML 시맨틱 요소를 활용한 웹 문서 구조 설계
+2. CSS Flexbox와 Grid를 활용한 레이아웃 구성
+3. 반응형 웹 디자인의 기본 원리 이해
+4. JavaScript DOM 요소 선택과 조작
+5. 이벤트 등록 및 사용자 동작 처리
+6. LocalStorage를 활용한 테마 설정 유지
+7. GitHub REST API를 활용한 외부 데이터 연동
+8. Fetch API와 async/await를 활용한 비동기 처리
+9. API 로딩, 성공, 오류, 빈 상태 처리
+10. 폼 입력값 검증 및 오류 메시지 표시
+11. 사용자 이벤트에 따른 상태 변경과 화면 렌더링
+
+이번 프로젝트는 단순히 웹페이지의 화면을 만드는 것을 넘어, 사용자의 동작과 데이터에 따라 웹페이지가 어떻게 변화하는지 이해하는 데 목적을 두었다.
+
+이를 통해 이후 React 학습에 필요한 DOM 조작, 이벤트 처리, 비동기 데이터 처리 및 상태 관리의 기초를 경험하였다.
+
+---
+
+# 18. 프로젝트 정보
+
+**Author:** Ryu Jeongmin
+
+**GitHub:**  
+https://github.com/artseller-design
+
+**Repository:**  
+https://github.com/artseller-design/Ryu-jeongmin-portfolio
+
+**Portfolio:**  
+GitHub Pages 배포 후 주소 추가
+
+---
+
+*Ryu Jeongmin Personal Portfolio — Built with HTML, CSS and Vanilla JavaScript.*
