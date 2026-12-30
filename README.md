@@ -674,14 +674,6 @@ Intersection Observer를 활용하면 사용자가 현재 보고 있지 않은 �
 ![모바일 화면](images/mobile.png)
 
 
-
-## 3. 갤러리 화면
-
-![갤러리 화면](images/gallery.png)
-
-
-
-
 ---
 
 # 9. 폼 유효성 검사
