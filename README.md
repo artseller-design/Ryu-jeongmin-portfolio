@@ -665,21 +665,15 @@ Intersection Observer를 활용하면 사용자가 현재 보고 있지 않은 �
 
 ## 1. 프로젝트 메인 화면
 
-## 1. 프로젝트 메인 화면
-
 ![메인 화면](image.png)
 
 ## 2. 모바일 반응형 화면
 
 ![모바일 화면](images/mobile.png)
 
-
-
 ## 3. 갤러리 화면
 
 ![갤러리 화면](images/gallery.png)
-
-
 
 
 ---
