@@ -661,6 +661,27 @@ Intersection Observer를 활용하면 사용자가 현재 보고 있지 않은 �
 
 사용자가 갤러리에 마우스를 올리거나 키보드 포커스를 이동하면 자동 전환을 일시 중지하고, 해당 영역에서 벗어나면 다시 실행하도록 구성하였다.
 
+# Ryu Jeongmin | Personal Portfolio
+
+## 1. 프로젝트 메인 화면
+
+## 1. 프로젝트 메인 화면
+
+![메인 화면](image.png)
+
+## 2. 모바일 반응형 화면
+
+![모바일 화면](images/mobile.png)
+
+
+
+## 3. 갤러리 화면
+
+![갤러리 화면](images/gallery.png)
+
+
+
+
 ---
 
 # 9. 폼 유효성 검사
@@ -1086,6 +1107,7 @@ Ryu-jeongmin-portfolio/
 │
 └── README.md
 ```
+
 
 ## 14.1 파일 및 폴더 역할
 
